@@ -1,0 +1,77 @@
+# BSV Crowdfunding Platform
+
+## Overview
+
+A professional crowdfunding platform built specifically for the Bitcoin SV ecosystem. The application enables project creators to submit innovative BSV-related projects and allows investors to discover and fund promising initiatives. The platform features a modern React frontend with a Node.js/Express backend, using PostgreSQL for data persistence and Drizzle ORM for database operations.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+The frontend is built with React and TypeScript, using Vite as the build tool. Key architectural decisions include:
+
+- **Component Library**: Utilizes shadcn/ui components built on Radix UI primitives for a consistent, accessible design system
+- **Styling**: Tailwind CSS with a custom dark theme featuring matte black and glossy white colors, specifically designed for the BSV brand
+- **State Management**: TanStack Query (React Query) for server state management and caching
+- **Routing**: Wouter for lightweight client-side routing
+- **Form Handling**: React Hook Form with Zod validation for type-safe form management
+- **Design System**: Custom CSS variables and utility classes for hover effects, Bitcoin logos, and professional styling
+
+### Backend Architecture
+
+The backend follows a RESTful API design with Express.js:
+
+- **API Structure**: RESTful endpoints for projects, funding, users, and statistics
+- **Middleware**: Custom logging middleware for API request tracking and performance monitoring
+- **Error Handling**: Centralized error handling with structured error responses
+- **Development Setup**: Vite integration for development with HMR and static file serving in production
+- **Modular Storage**: Abstracted storage interface allowing for future database implementations
+
+### Data Management
+
+- **ORM**: Drizzle ORM with PostgreSQL for type-safe database operations
+- **Schema Design**: Well-structured tables for projects, funding records, and users with proper relationships
+- **Validation**: Zod schemas for runtime type checking and API validation
+- **Data Types**: Support for BSV amounts using decimal precision, JSON fields for complex data like milestones and images
+
+### Project Management System
+
+The platform organizes projects into four distinct categories:
+- **Ideas**: Initial project concepts seeking community feedback
+- **Funding Required**: Projects ready for investment with defined goals
+- **In Progress**: Actively funded projects under development
+- **Completed**: Successfully delivered projects
+
+### Key Features
+
+- **Project Creation**: Comprehensive project submission with milestones, funding goals, and timeline tracking
+- **Funding System**: BSV-based investment tracking with transaction records
+- **Statistics Dashboard**: Real-time platform metrics including funding progress and success rates
+- **Responsive Design**: Mobile-first approach with adaptive layouts for all screen sizes
+
+## External Dependencies
+
+### Database
+- **PostgreSQL**: Primary database using Neon serverless PostgreSQL for scalability
+- **Drizzle Kit**: Database migrations and schema management
+
+### UI Framework
+- **Radix UI**: Accessible component primitives for complex UI elements
+- **Tailwind CSS**: Utility-first CSS framework for rapid styling
+- **Lucide React**: Consistent icon library for the user interface
+
+### Development Tools
+- **TypeScript**: End-to-end type safety across frontend and backend
+- **Vite**: Fast development server and optimized production builds
+- **ESBuild**: High-performance bundling for server-side code
+
+### Third-party Services
+- **Replit Integration**: Development environment optimizations and runtime error handling
+- **Date-fns**: Date manipulation and formatting utilities
+- **Nanoid**: Secure unique ID generation for various platform entities
+
+The architecture prioritizes developer experience, type safety, and performance while maintaining the flexibility to scale and integrate additional BSV-specific features in the future.
