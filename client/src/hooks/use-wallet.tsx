@@ -147,31 +147,59 @@ export function useWallet() {
   const downloadBackup = (projectName?: string) => {
     if (!walletInfo) {
       console.warn('No wallet info available for backup');
-      return;
+      return false;
     }
     
-    console.log('Creating backup for project:', projectName);
-    const backup = generateBackup(projectName);
-    const dataStr = JSON.stringify(backup, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${backup.name}.json`;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    
-    // Force download
-    link.click();
-    
-    // Cleanup
-    setTimeout(() => {
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }, 100);
-    
-    console.log('Wallet backup download triggered for:', backup.name);
+    try {
+      console.log('Creating backup for project:', projectName);
+      const backup = generateBackup(projectName);
+      const dataStr = JSON.stringify(backup, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${backup.name}.json`;
+      link.style.display = 'none';
+      
+      // Ensure we can append to body
+      document.body.appendChild(link);
+      
+      // Force download with user interaction simulation
+      const clickEvent = new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: false
+      });
+      link.dispatchEvent(clickEvent);
+      
+      // Alternative method if the above doesn't work
+      setTimeout(() => {
+        try {
+          link.click();
+        } catch (e) {
+          console.warn('Backup download click failed:', e);
+        }
+      }, 10);
+      
+      // Cleanup
+      setTimeout(() => {
+        try {
+          if (document.body.contains(link)) {
+            document.body.removeChild(link);
+          }
+          URL.revokeObjectURL(url);
+        } catch (e) {
+          console.warn('Backup cleanup failed:', e);
+        }
+      }, 1000);
+      
+      console.log('Wallet backup download triggered for:', backup.name);
+      return true;
+    } catch (error) {
+      console.error('Failed to download backup:', error);
+      return false;
+    }
   };
 
   // Clear wallet (logout)

@@ -82,9 +82,26 @@ export default function CreateProject() {
         const project = await response.json();
         console.log('Project created successfully:', project);
 
-        // Auto-download wallet backup with project name immediately
+        // Auto-download wallet backup with project name after a brief delay
         console.log('Triggering wallet backup download...');
-        downloadBackup(data.title || `project-${Date.now()}`);
+        setTimeout(() => {
+          const downloadSuccess = downloadBackup(data.title || `project-${Date.now()}`);
+          
+          if (!downloadSuccess) {
+            console.warn('Wallet backup download may have failed');
+            // Show toast notification to user
+            toast({
+              title: "Wallet Backup",
+              description: "Please manually download your wallet backup from the project page for security.",
+              variant: "destructive",
+            });
+          } else {
+            toast({
+              title: "Wallet Created",
+              description: "Your wallet backup has been downloaded automatically. Keep it safe!",
+            });
+          }
+        }, 200);
 
         return project;
       } catch (error) {
