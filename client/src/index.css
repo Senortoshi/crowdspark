@@ -142,16 +142,14 @@
 /* Stars */
 .star {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #FFFFFF; /* White stars like Grok */
+  width: 3px;
+  height: 3px;
+  background: #FFFFFF; /* White stars */
   border-radius: 50%;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.1);
-  animation: twinkle 2s ease-in-out infinite;
-  z-index: 1;
 }
 
-/* Twinkling Animation for Stars */
+/* Twinkling Animation */
 @keyframes twinkle {
   0%, 100% { opacity: 0.5; }
   50% { opacity: 1; }
@@ -165,46 +163,27 @@
   transform: translateY(-50%);
   width: 200px;
   height: 1px;
-  background: linear-gradient(90deg, #D3D3D3, transparent); /* Light gray tail like Grok */
+  background: linear-gradient(90deg, #D3D3D3, transparent); /* Light gray tail */
 }
 
-/* Shooting Star Animation */
-.star:nth-child(1) { top: 10%; right: 10%; left: initial; animation: shoot 1s linear infinite; animation-delay: 0s; }
-.star:nth-child(2) { top: 20%; right: 20%; left: initial; animation: shoot 2s linear infinite; animation-delay: 0.5s; }
-.star:nth-child(3) { top: 30%; right: 30%; left: initial; animation: shoot 1.5s linear infinite; animation-delay: 1s; }
-.star:nth-child(4) { top: 40%; right: 40%; left: initial; animation: shoot 2.5s linear infinite; animation-delay: 1.5s; }
-.star:nth-child(5) { top: 50%; right: 50%; left: initial; animation: shoot 1.2s linear infinite; animation-delay: 2s; }
+/* Twinkling Stars (10 static stars) */
+.star:nth-child(1) { top: 15%; left: 10%; animation: twinkle 1.5s ease-in-out infinite; }
+.star:nth-child(2) { top: 25%; left: 20%; animation: twinkle 1.8s ease-in-out infinite; animation-delay: 0.3s; }
+.star:nth-child(3) { top: 35%; left: 30%; animation: twinkle 2.0s ease-in-out infinite; animation-delay: 0.6s; }
+.star:nth-child(4) { top: 45%; left: 40%; animation: twinkle 2.2s ease-in-out infinite; animation-delay: 0.9s; }
+.star:nth-child(5) { top: 55%; left: 50%; animation: twinkle 1.7s ease-in-out infinite; animation-delay: 1.2s; }
+.star:nth-child(6) { top: 65%; left: 60%; animation: twinkle 2.5s ease-in-out infinite; animation-delay: 1.5s; }
+.star:nth-child(7) { top: 75%; left: 70%; animation: twinkle 1.9s ease-in-out infinite; animation-delay: 1.8s; }
+.star:nth-child(8) { top: 85%; left: 80%; animation: twinkle 2.1s ease-in-out infinite; animation-delay: 2.1s; }
+.star:nth-child(9) { top: 20%; left: 90%; animation: twinkle 1.6s ease-in-out infinite; animation-delay: 2.4s; }
+.star:nth-child(10) { top: 30%; left: 15%; animation: twinkle 2.3s ease-in-out infinite; animation-delay: 2.7s; }
 
-/* Static twinkling stars scattered throughout */
-.star:nth-child(6) { top: 15%; left: 5%; animation: twinkle 1.8s ease-in-out infinite; }
-.star:nth-child(7) { top: 25%; left: 15%; animation: twinkle 2.2s ease-in-out infinite; }
-.star:nth-child(8) { top: 35%; left: 8%; animation: twinkle 1.5s ease-in-out infinite; }
-.star:nth-child(9) { top: 45%; left: 25%; animation: twinkle 2s ease-in-out infinite; }
-.star:nth-child(10) { top: 55%; left: 12%; animation: twinkle 1.7s ease-in-out infinite; }
-.star:nth-child(11) { top: 65%; left: 30%; animation: twinkle 1.9s ease-in-out infinite; }
-.star:nth-child(12) { top: 75%; left: 18%; animation: twinkle 2.1s ease-in-out infinite; }
-.star:nth-child(13) { top: 85%; left: 35%; animation: twinkle 1.6s ease-in-out infinite; }
-.star:nth-child(14) { top: 5%; left: 40%; animation: twinkle 2.3s ease-in-out infinite; }
-.star:nth-child(15) { top: 95%; left: 45%; animation: twinkle 1.4s ease-in-out infinite; }
-
-/* More scattered stars on right side */
-.star:nth-child(16) { top: 18%; right: 15%; animation: twinkle 2s ease-in-out infinite; }
-.star:nth-child(17) { top: 28%; right: 25%; animation: twinkle 1.7s ease-in-out infinite; }
-.star:nth-child(18) { top: 38%; right: 8%; animation: twinkle 2.4s ease-in-out infinite; }
-.star:nth-child(19) { top: 48%; right: 30%; animation: twinkle 1.3s ease-in-out infinite; }
-.star:nth-child(20) { top: 58%; right: 12%; animation: twinkle 2.2s ease-in-out infinite; }
-.star:nth-child(21) { top: 68%; right: 35%; animation: twinkle 1.8s ease-in-out infinite; }
-.star:nth-child(22) { top: 78%; right: 5%; animation: twinkle 2.6s ease-in-out infinite; }
-.star:nth-child(23) { top: 88%; right: 28%; animation: twinkle 1.5s ease-in-out infinite; }
-.star:nth-child(24) { top: 8%; right: 45%; animation: twinkle 2.1s ease-in-out infinite; }
-.star:nth-child(25) { top: 92%; right: 18%; animation: twinkle 1.9s ease-in-out infinite; }
-
-/* Center area stars */
-.star:nth-child(26) { top: 22%; left: 50%; animation: twinkle 2.5s ease-in-out infinite; }
-.star:nth-child(27) { top: 42%; left: 55%; animation: twinkle 1.2s ease-in-out infinite; }
-.star:nth-child(28) { top: 62%; left: 48%; animation: twinkle 2.3s ease-in-out infinite; }
-.star:nth-child(29) { top: 72%; left: 60%; animation: twinkle 1.6s ease-in-out infinite; }
-.star:nth-child(30) { top: 32%; left: 65%; animation: twinkle 2.8s ease-in-out infinite; }
+/* Shooting Stars (5 stars, 10-second cycle) */
+.star:nth-child(11) { top: 10%; right: 10%; left: initial; animation: shoot 1s linear infinite; animation-delay: 0s; }
+.star:nth-child(12) { top: 20%; right: 20%; left: initial; animation: shoot 1s linear infinite; animation-delay: 2s; }
+.star:nth-child(13) { top: 30%; right: 30%; left: initial; animation: shoot 1s linear infinite; animation-delay: 4s; }
+.star:nth-child(14) { top: 40%; right: 40%; left: initial; animation: shoot 1s linear infinite; animation-delay: 6s; }
+.star:nth-child(15) { top: 50%; right: 50%; left: initial; animation: shoot 1s linear infinite; animation-delay: 8s; }
 
 /* Shooting Star Animation Keyframes */
 @keyframes shoot {
