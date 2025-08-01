@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useWallet } from '@/hooks/use-wallet';
-import { Wallet, Download, LogOut, Key } from 'lucide-react';
+import { Wallet, Download, LogOut, Key, Copy, Check } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface WalletConnectorProps {
