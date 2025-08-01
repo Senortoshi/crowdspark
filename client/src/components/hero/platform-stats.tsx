@@ -31,7 +31,7 @@ export default function PlatformStats() {
       label: "Projects Funded",
     },
     {
-      value: stats?.bsvRaised ? `₿${parseFloat(stats.bsvRaised).toFixed(2)}` : "₿0",
+      value: stats?.bsvRaised ? `₿${parseFloat(stats.bsvRaised).toFixed(8)}` : "₿0.00000000",
       label: "BSV Raised",
     },
     {
