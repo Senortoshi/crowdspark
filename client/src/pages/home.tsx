@@ -4,6 +4,8 @@ import HeroSection from "@/components/hero/hero-section";
 import ProjectCategories from "@/components/projects/project-categories";
 import EmptyState from "@/components/projects/empty-state";
 import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import type { Project } from "@shared/schema";
 
 export default function Home() {
