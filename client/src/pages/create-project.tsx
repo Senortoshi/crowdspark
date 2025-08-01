@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -29,6 +29,14 @@ export default function CreateProject() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Debug: Check BSV library on component mount
+  useEffect(() => {
+    console.log('CreateProject mounted, BSV library check:', {
+      bsvExists: !!window.bsv,
+      windowKeys: Object.keys(window).filter(key => key.includes('bsv') || key.includes('BSV'))
+    });
+  }, []);
+
   const form = useForm<InsertProject>({
     resolver: zodResolver(insertProjectSchema),
     defaultValues: {
@@ -49,17 +57,30 @@ export default function CreateProject() {
   const createProjectMutation = useMutation({
     mutationFn: async (data: InsertProject) => {
       try {
+        console.log('Starting project submission...', data);
+        
+        // Check if BSV library is available
+        if (!window.bsv) {
+          throw new Error('BSV wallet library not loaded. Please refresh the page.');
+        }
+
         // Generate unique BSV address for this project
         const wallet = createWallet();
-        console.log('Generated wallet:', wallet); // Debug log
+        console.log('Generated wallet for project:', { 
+          address: wallet.address, 
+          addressLength: wallet.address.length,
+          title: data.title 
+        });
         
         const projectData = {
           ...data,
           fundingAddress: wallet.address,
         };
 
+        console.log('Submitting project data:', projectData);
         const response = await apiRequest("POST", "/api/projects", projectData);
         const project = await response.json();
+        console.log('Project created successfully:', project);
 
         // Auto-download wallet backup with project name
         setTimeout(() => {

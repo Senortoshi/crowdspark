@@ -53,7 +53,10 @@ export function useWallet() {
 
   // Create new wallet
   const createWallet = () => {
+    console.log('Creating wallet...', { bsvExists: !!window.bsv });
+    
     if (!window.bsv) {
+      console.error('BSV library not loaded');
       throw new Error('BSV library not loaded');
     }
 
@@ -65,8 +68,10 @@ export function useWallet() {
       const publicKey = privateKey.toPublicKey().toString();
       const privateKeyWIF = privateKey.toWIF();
 
-      // Store in localStorage (only private key)
-      localStorage.setItem('walletKey', privateKeyWIF);
+      console.log('Wallet created successfully:', { address, addressLength: address.length });
+
+      // Don't store in localStorage for project-specific wallets
+      // Each project gets its own unique wallet
 
       const newWallet = {
         address,
