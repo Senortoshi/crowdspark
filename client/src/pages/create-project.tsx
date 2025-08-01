@@ -114,7 +114,10 @@ export default function CreateProject() {
         title: "Project Created Successfully!",
         description: `Your project is live with BSV address: ${project.fundingAddress?.slice(0, 8)}...${project.fundingAddress?.slice(-8)}. Wallet backup downloaded.`,
       });
+      // Invalidate all related caches to update stats in real-time
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/platform"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/categories"] });
       setLocation(`/projects/${project.id}`);
     },
     onError: (error) => {

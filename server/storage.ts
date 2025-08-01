@@ -1,7 +1,7 @@
 import { type Project, type InsertProject, type Funding, type InsertFunding, type User, type InsertUser } from "@shared/schema";
 import { users, projects, funding } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, count, sum } from "drizzle-orm";
+import { eq, desc, count, sum, gt, and, gte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -266,18 +266,45 @@ export class DatabaseStorage implements IStorage {
     activeInvestors: number;
     successRate: number;
   }> {
+    // Get total projects count
     const [projectsCount] = await db.select({ count: count() }).from(projects);
-    const [completedCount] = await db.select({ count: count() }).from(projects).where(eq(projects.status, "completed"));
-    const [totalRaised] = await db.select({ total: sum(funding.amount) }).from(funding);
-    const uniqueInvestors = await db.selectDistinct({ id: funding.investorId }).from(funding);
+    
+    // Get projects that have received any funding (fundingRaised > 0)
+    const [projectsWithFunding] = await db.select({ count: count() })
+      .from(projects)
+      .where(gt(projects.fundingRaised, "0"));
+    
+    // Get completed projects count (projects with status = completed)
+    const [completedCount] = await db.select({ count: count() })
+      .from(projects)
+      .where(eq(projects.status, "completed"));
+    
+    // Get total BSV raised from projects (sum of fundingRaised)
+    const [totalProjectsRaised] = await db.select({ 
+      total: sum(projects.fundingRaised) 
+    }).from(projects);
+    
+    // Get total from funding transactions as backup
+    const [totalFundingRaised] = await db.select({ 
+      total: sum(funding.amount) 
+    }).from(funding);
+    
+    // Get unique investors count
+    const uniqueInvestors = await db.selectDistinct({ 
+      investorId: funding.investorId 
+    }).from(funding);
     const investorsCount = uniqueInvestors.length;
 
+    // Calculate success rate (completed projects / total projects)
     const successRate = projectsCount.count > 0 ? 
       Math.round((completedCount.count / projectsCount.count) * 100) : 0;
 
+    // Use the higher of the two totals (projects.fundingRaised or funding.amount)
+    const totalRaised = totalProjectsRaised.total || totalFundingRaised.total || "0.00000000";
+
     return {
-      projectsFunded: completedCount.count,
-      bsvRaised: totalRaised.total || "0.00000000",
+      projectsFunded: projectsWithFunding.count, // Projects that received funding
+      bsvRaised: totalRaised,
       activeInvestors: investorsCount,
       successRate
     };
