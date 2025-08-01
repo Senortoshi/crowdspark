@@ -3,6 +3,8 @@ import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { WalletManager } from "@/components/wallet/wallet-manager";
+import { useWallet } from "@/hooks/use-wallet";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +17,7 @@ export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const { toast } = useToast();
   const [copySuccess, setCopySuccess] = useState(false);
+  const { downloadBackup, sendBSV } = useWallet();
 
   const copyToClipboard = async (text: string) => {
     try {
@@ -187,37 +190,14 @@ export default function ProjectDetail() {
               </CardContent>
             </Card>
 
-            {/* BSV Funding Address */}
+            {/* Project Wallet Manager */}
             {project.fundingAddress && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>BSV Funding Address</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-muted p-3 rounded-lg">
-                    <div className="flex items-center justify-between">
-                      <code className="text-sm font-mono break-all">
-                        {project.fundingAddress}
-                      </code>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => copyToClipboard(project.fundingAddress)}
-                        className="ml-2 flex-shrink-0"
-                      >
-                        {copySuccess ? (
-                          <Check className="h-4 w-4 text-green-500" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    Send BSV directly to this address to fund this project
-                  </p>
-                </CardContent>
-              </Card>
+              <WalletManager
+                address={project.fundingAddress}
+                projectName={project.title}
+                onDownloadBackup={() => downloadBackup(project.title)}
+                onSendBSV={sendBSV}
+              />
             )}
 
             {/* Project Stats */}

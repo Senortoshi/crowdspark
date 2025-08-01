@@ -82,10 +82,9 @@ export default function CreateProject() {
         const project = await response.json();
         console.log('Project created successfully:', project);
 
-        // Auto-download wallet backup with project name
-        setTimeout(() => {
-          downloadBackup(data.title || `project-${Date.now()}`);
-        }, 500);
+        // Auto-download wallet backup with project name immediately
+        console.log('Triggering wallet backup download...');
+        downloadBackup(data.title || `project-${Date.now()}`);
 
         return project;
       } catch (error) {

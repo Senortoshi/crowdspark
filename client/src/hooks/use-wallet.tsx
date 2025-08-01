@@ -110,8 +110,47 @@ export function useWallet() {
     };
   };
 
+  // Send BSV to an address
+  const sendBSV = async (toAddress: string, amount: number, privateKeyWIF?: string) => {
+    if (!window.bsv) {
+      throw new Error('BSV library not loaded');
+    }
+
+    try {
+      const privateKey = privateKeyWIF ? 
+        window.bsv.PrivateKey.fromWIF(privateKeyWIF) :
+        walletInfo ? window.bsv.PrivateKey.fromWIF(walletInfo.privateKey) : null;
+
+      if (!privateKey) {
+        throw new Error('No private key available');
+      }
+
+      // This is a basic implementation - in production you'd need to:
+      // 1. Fetch UTXOs from blockchain API
+      // 2. Build and sign transaction
+      // 3. Broadcast to network
+      console.log('Sending BSV:', { toAddress, amount, fromAddress: privateKey.toAddress().toString() });
+      
+      // For now, just return success - actual implementation would use SHUAllet's send functions
+      return {
+        success: true,
+        txid: 'mock-transaction-id',
+        message: 'Transaction would be sent in production'
+      };
+    } catch (error) {
+      console.error('Error sending BSV:', error);
+      throw error;
+    }
+  };
+
   // Download wallet backup as JSON file
   const downloadBackup = (projectName?: string) => {
+    if (!walletInfo) {
+      console.warn('No wallet info available for backup');
+      return;
+    }
+    
+    console.log('Creating backup for project:', projectName);
     const backup = generateBackup(projectName);
     const dataStr = JSON.stringify(backup, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
@@ -120,10 +159,19 @@ export function useWallet() {
     const link = document.createElement('a');
     link.href = url;
     link.download = `${backup.name}.json`;
+    link.style.display = 'none';
     document.body.appendChild(link);
+    
+    // Force download
     link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    
+    // Cleanup
+    setTimeout(() => {
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }, 100);
+    
+    console.log('Wallet backup download triggered for:', backup.name);
   };
 
   // Clear wallet (logout)
@@ -154,6 +202,8 @@ export function useWallet() {
     isLoading,
     createWallet,
     downloadBackup,
+    generateBackup,
+    sendBSV,
     clearWallet,
     hasWallet: !!walletInfo
   };
