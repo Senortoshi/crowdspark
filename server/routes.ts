@@ -137,6 +137,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Blockchain integration route
+  app.post("/api/projects/:id/sync-blockchain", async (req, res) => {
+    try {
+      const project = await storage.getProject(req.params.id);
+      if (!project || !project.fundingAddress) {
+        return res.status(404).json({ message: "Project or funding address not found" });
+      }
+
+      // Fetch balance from WhatsOnChain API
+      const response = await fetch(`https://api.whatsonchain.com/v1/bsv/main/address/${project.fundingAddress}/balance`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch blockchain data');
+      }
+
+      const balanceData = await response.json();
+      const actualBalance = (balanceData.confirmed / 100000000).toFixed(8); // Convert satoshis to BSV
+      
+      // Update project with actual blockchain balance
+      const updatedProject = await storage.updateProjectFundingFromBlockchain(req.params.id, actualBalance);
+      
+      res.json({ 
+        success: true, 
+        actualBalance,
+        project: updatedProject 
+      });
+    } catch (error) {
+      console.error('Blockchain sync error:', error);
+      res.status(500).json({ message: "Failed to sync with blockchain" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

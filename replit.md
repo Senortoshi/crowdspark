@@ -29,6 +29,17 @@ Preferred communication style: Simple, everyday language.
 - **Display Format**: "Created Aug 1, 2025, 6:03 AM" for full details and "Aug 1, 2025" for compact view
 - **Location**: Visible on both home page featured projects and dedicated projects page
 
+### Live Blockchain Integration
+- **Date**: August 1, 2025
+- **Feature**: Real-time BSV blockchain funding synchronization
+- **Implementation**: 
+  - WhatsOnChain API integration for live balance checking
+  - Manual sync button on project detail pages
+  - Auto-sync every 30 seconds for all projects
+  - Platform statistics update automatically with real funding data
+- **API Endpoint**: `/api/projects/:id/sync-blockchain` fetches actual BSV balances
+- **Result**: Platform now reflects real blockchain funding instead of just database records
+
 ### SHUAllet.js Wallet Integration - Complete Implementation
 - **Date**: August 1, 2025  
 - **Feature**: Full BSV wallet management system with sending capabilities

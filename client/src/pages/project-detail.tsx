@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { WalletManager } from "@/components/wallet/wallet-manager";
+import SyncFunding from "@/components/blockchain/sync-funding";
 import { useWallet } from "@/hooks/use-wallet";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -193,6 +194,11 @@ export default function ProjectDetail() {
                 )}
               </CardContent>
             </Card>
+
+            {/* Blockchain Sync */}
+            {project.fundingAddress && (
+              <SyncFunding project={project} />
+            )}
 
             {/* Project Wallet Manager */}
             {project.fundingAddress && (

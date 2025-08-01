@@ -237,6 +237,19 @@ export class DatabaseStorage implements IStorage {
     return fundingRecord;
   }
 
+  // Update project funding from blockchain
+  async updateProjectFundingFromBlockchain(projectId: string, actualBalance: string): Promise<Project | undefined> {
+    const [updatedProject] = await db
+      .update(projects)
+      .set({ 
+        fundingRaised: actualBalance,
+        updatedAt: new Date()
+      })
+      .where(eq(projects.id, projectId))
+      .returning();
+    return updatedProject || undefined;
+  }
+
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user || undefined;
