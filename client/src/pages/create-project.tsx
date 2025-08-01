@@ -61,7 +61,7 @@ export default function CreateProject() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent relative">
       <div className="starfield-container">
         <div className="stars stars-1"></div>
         <div className="stars stars-2"></div>
@@ -75,17 +75,18 @@ export default function CreateProject() {
         <div className="stars-twinkle star-twinkle-7"></div>
         <div className="stars-twinkle star-twinkle-8"></div>
       </div>
-      <Header />
-      
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-primary mb-4">Submit Your Project</h1>
-          <p className="text-muted-foreground">
+      <div className="relative z-10">
+        <Header />
+        
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center mb-12 starfield-content">
+          <h1 className="text-4xl font-bold mb-4">Submit Your Project</h1>
+          <p>
             Ready to bring your BSV innovation to life? Start by sharing your idea with our community.
           </p>
-        </div>
+          </div>
 
-        <Card>
+          <Card>
           <CardHeader>
             <CardTitle>Project Details</CardTitle>
           </CardHeader>
@@ -218,7 +219,8 @@ export default function CreateProject() {
               </form>
             </Form>
           </CardContent>
-        </Card>
+          </Card>
+        </div>
       </div>
 
       <Footer />

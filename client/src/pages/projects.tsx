@@ -25,7 +25,7 @@ export default function Projects() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent relative">
       <div className="starfield-container">
         <div className="stars stars-1"></div>
         <div className="stars stars-2"></div>
@@ -39,12 +39,13 @@ export default function Projects() {
         <div className="stars-twinkle star-twinkle-7"></div>
         <div className="stars-twinkle star-twinkle-8"></div>
       </div>
-      <Header />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-primary mb-4">BSV Projects</h1>
-          <p className="text-muted-foreground mb-8">
+      <div className="relative z-10">
+        <Header />
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-8 starfield-content">
+          <h1 className="text-4xl font-bold mb-4">BSV Projects</h1>
+          <p className="mb-8">
             Explore innovative BSV projects across different categories and funding stages.
           </p>
 
@@ -100,6 +101,7 @@ export default function Projects() {
             ))}
           </div>
         )}
+        </div>
       </div>
 
       <Footer />
