@@ -139,8 +139,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(to bottom, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
-  z-index: -1;
+  background: linear-gradient(to bottom, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%) !important;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .stars {
@@ -149,6 +150,7 @@
   left: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 /* Layer 1: Small distant stars */
@@ -227,6 +229,7 @@
   background: white;
   border-radius: 50%;
   animation: twinkle-effect 3s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes twinkle-effect {
