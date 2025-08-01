@@ -291,17 +291,17 @@
   border-radius: 50px;
 }
 
-/* Shooting star animations - different paths and timings */
+/* Shooting star animations - different paths with consistent linear speed */
 @keyframes shoot-1 {
   0% {
     opacity: 0;
     transform: translateX(0) translateY(0) rotate(-45deg);
   }
-  10% {
+  5% {
     opacity: 1;
   }
-  90% {
-    opacity: 0.8;
+  95% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
@@ -314,11 +314,11 @@
     opacity: 0;
     transform: translateX(0) translateY(0) rotate(-30deg);
   }
-  10% {
+  5% {
     opacity: 1;
   }
-  90% {
-    opacity: 0.8;
+  95% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
@@ -331,11 +331,11 @@
     opacity: 0;
     transform: translateX(0) translateY(0) rotate(-60deg);
   }
-  10% {
+  5% {
     opacity: 1;
   }
-  90% {
-    opacity: 0.8;
+  95% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
@@ -348,11 +348,11 @@
     opacity: 0;
     transform: translateX(0) translateY(0) rotate(-40deg);
   }
-  10% {
+  5% {
     opacity: 1;
   }
-  90% {
-    opacity: 0.8;
+  95% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
@@ -360,46 +360,46 @@
   }
 }
 
-/* Shooting star classes with different starting positions and animations */
+/* Shooting star classes with different starting positions and linear animations */
 .shooting-star-1 {
   top: 10%;
   right: -10px;
-  animation: shoot-1 2s ease-out infinite;
+  animation: shoot-1 3s linear infinite;
   animation-delay: 0s;
 }
 
 .shooting-star-2 {
   top: 30%;
   right: -10px;
-  animation: shoot-2 2.2s ease-out infinite;
+  animation: shoot-2 3.2s linear infinite;
   animation-delay: 3s;
 }
 
 .shooting-star-3 {
   top: 20%;
   right: -10px;
-  animation: shoot-3 1.8s ease-out infinite;
+  animation: shoot-3 2.8s linear infinite;
   animation-delay: 6s;
 }
 
 .shooting-star-4 {
   top: 50%;
   right: -10px;
-  animation: shoot-4 2.1s ease-out infinite;
+  animation: shoot-4 3.1s linear infinite;
   animation-delay: 9s;
 }
 
 .shooting-star-5 {
   top: 15%;
   right: -10px;
-  animation: shoot-1 2s ease-out infinite;
+  animation: shoot-1 3s linear infinite;
   animation-delay: 12s;
 }
 
 .shooting-star-6 {
   top: 40%;
   right: -10px;
-  animation: shoot-2 2.2s ease-out infinite;
+  animation: shoot-2 3.2s linear infinite;
   animation-delay: 15s;
 }
 
