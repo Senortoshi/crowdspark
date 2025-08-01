@@ -250,19 +250,7 @@ export default function CreateProject() {
                   )}
                 />
 
-                {/* Auto-Generated Wallet Info */}
-                <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
-                  <h3 className="text-lg font-medium text-primary mb-2">🪙 Automatic BSV Wallet Generation</h3>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    <strong>Required:</strong> When you click "Submit Project Proposal", a unique BSV wallet address will be automatically created for this project's funding.
-                  </p>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Each project gets its own dedicated BSV address</li>
-                    <li>• Your wallet backup downloads automatically for security</li>
-                    <li>• You maintain full control of your funds</li>
-                    <li>• Private keys are never stored on our servers</li>
-                  </ul>
-                </div>
+
 
                 <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
                   <div className="text-4xl mb-4">📷</div>
