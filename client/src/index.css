@@ -268,95 +268,186 @@
   color: #d3d3d3 !important;
 }
 
-/* Shooting Stars Animation */
+/* Realistic Shooting Stars Animation */
 .shooting-star {
   position: absolute;
-  width: 2px;
-  height: 2px;
-  background: #ffffff;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, #ffffff 0%, #e6f3ff 30%, rgba(255,255,255,0.8) 70%, transparent 100%);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(135, 206, 250, 0.4);
 }
 
+/* Main shooting star trail */
 .shooting-star::before {
   content: '';
   position: absolute;
   top: 50%;
-  right: 2px;
-  width: 120px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.3), transparent);
+  right: 3px;
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.9) 0%, 
+    rgba(135,206,250,0.7) 20%, 
+    rgba(173,216,230,0.5) 40%, 
+    rgba(255,255,255,0.3) 60%, 
+    rgba(255,255,255,0.1) 80%, 
+    transparent 100%);
   transform: translateY(-50%);
-  border-radius: 50px;
+  border-radius: 2px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
 }
 
-/* Shooting star animations - different paths with consistent linear speed */
+/* Secondary glow trail */
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.6) 0%, 
+    rgba(135,206,250,0.4) 30%, 
+    rgba(255,255,255,0.2) 60%, 
+    transparent 100%);
+  transform: translateY(-50%);
+  border-radius: 1px;
+  filter: blur(1px);
+}
+
+/* Realistic shooting star animations with natural motion curves */
 @keyframes shoot-1 {
   0% {
     opacity: 0;
-    transform: translateX(0) translateY(0) rotate(-45deg);
+    transform: translateX(0) translateY(0) rotate(-45deg) scale(0.5);
+    filter: brightness(2);
+  }
+  2% {
+    opacity: 0.3;
+    transform: translateX(-20px) translateY(20px) rotate(-45deg) scale(0.8);
   }
   5% {
     opacity: 1;
+    transform: translateX(-50px) translateY(50px) rotate(-45deg) scale(1);
+    filter: brightness(1.5);
+  }
+  20% {
+    filter: brightness(1.2);
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(1);
   }
   95% {
-    opacity: 1;
+    opacity: 0.6;
+    filter: brightness(0.8);
   }
   100% {
     opacity: 0;
-    transform: translateX(-800px) translateY(800px) rotate(-45deg);
+    transform: translateX(-800px) translateY(800px) rotate(-45deg) scale(0.3);
+    filter: brightness(0.5);
   }
 }
 
 @keyframes shoot-2 {
   0% {
     opacity: 0;
-    transform: translateX(0) translateY(0) rotate(-30deg);
+    transform: translateX(0) translateY(0) rotate(-30deg) scale(0.5);
+    filter: brightness(2);
+  }
+  2% {
+    opacity: 0.3;
+    transform: translateX(-25px) translateY(15px) rotate(-30deg) scale(0.8);
   }
   5% {
     opacity: 1;
+    transform: translateX(-60px) translateY(30px) rotate(-30deg) scale(1);
+    filter: brightness(1.5);
+  }
+  20% {
+    filter: brightness(1.2);
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(1);
   }
   95% {
-    opacity: 1;
+    opacity: 0.6;
+    filter: brightness(0.8);
   }
   100% {
     opacity: 0;
-    transform: translateX(-900px) translateY(600px) rotate(-30deg);
+    transform: translateX(-900px) translateY(600px) rotate(-30deg) scale(0.3);
+    filter: brightness(0.5);
   }
 }
 
 @keyframes shoot-3 {
   0% {
     opacity: 0;
-    transform: translateX(0) translateY(0) rotate(-60deg);
+    transform: translateX(0) translateY(0) rotate(-60deg) scale(0.5);
+    filter: brightness(2);
+  }
+  2% {
+    opacity: 0.3;
+    transform: translateX(-15px) translateY(25px) rotate(-60deg) scale(0.8);
   }
   5% {
     opacity: 1;
+    transform: translateX(-40px) translateY(65px) rotate(-60deg) scale(1);
+    filter: brightness(1.5);
+  }
+  20% {
+    filter: brightness(1.2);
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(1);
   }
   95% {
-    opacity: 1;
+    opacity: 0.6;
+    filter: brightness(0.8);
   }
   100% {
     opacity: 0;
-    transform: translateX(-700px) translateY(900px) rotate(-60deg);
+    transform: translateX(-700px) translateY(900px) rotate(-60deg) scale(0.3);
+    filter: brightness(0.5);
   }
 }
 
 @keyframes shoot-4 {
   0% {
     opacity: 0;
-    transform: translateX(0) translateY(0) rotate(-40deg);
+    transform: translateX(0) translateY(0) rotate(-40deg) scale(0.5);
+    filter: brightness(2);
+  }
+  2% {
+    opacity: 0.3;
+    transform: translateX(-20px) translateY(15px) rotate(-40deg) scale(0.8);
   }
   5% {
     opacity: 1;
+    transform: translateX(-55px) translateY(40px) rotate(-40deg) scale(1);
+    filter: brightness(1.5);
+  }
+  20% {
+    filter: brightness(1.2);
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(1);
   }
   95% {
-    opacity: 1;
+    opacity: 0.6;
+    filter: brightness(0.8);
   }
   100% {
     opacity: 0;
-    transform: translateX(-850px) translateY(700px) rotate(-40deg);
+    transform: translateX(-850px) translateY(700px) rotate(-40deg) scale(0.3);
+    filter: brightness(0.5);
   }
 }
 
