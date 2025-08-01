@@ -8,7 +8,7 @@ export interface IStorage {
   // Project operations
   getProject(id: string): Promise<Project | undefined>;
   getProjects(category?: string): Promise<Project[]>;
-  createProject(project: InsertProject): Promise<Project>;
+  createProject(project: InsertProject & { fundingAddress: string }): Promise<Project>;
   updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined>;
   deleteProject(id: string): Promise<boolean>;
   
@@ -61,7 +61,7 @@ export class MemStorage implements IStorage {
     return allProjects;
   }
 
-  async createProject(insertProject: InsertProject): Promise<Project> {
+  async createProject(insertProject: InsertProject & { fundingAddress: string }): Promise<Project> {
     const id = randomUUID();
     const now = new Date();
     const project: Project = {
@@ -203,7 +203,7 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(projects).orderBy(desc(projects.createdAt));
   }
 
-  async createProject(insertProject: InsertProject): Promise<Project> {
+  async createProject(insertProject: InsertProject & { fundingAddress: string }): Promise<Project> {
     const [project] = await db
       .insert(projects)
       .values(insertProject)
