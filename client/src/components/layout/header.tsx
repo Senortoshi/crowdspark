@@ -10,8 +10,7 @@ export default function Header() {
 
   const navigation = [
     { name: "Projects", href: "/projects" },
-    { name: "How it Works", href: "#how-it-works" },
-    { name: "Community", href: "#community" },
+    { name: "Community", href: "/community" },
   ];
 
   const NavItems = ({ onItemClick }: { onItemClick?: () => void }) => (
