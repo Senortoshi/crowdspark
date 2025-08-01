@@ -5,6 +5,7 @@ import { RefreshCw, Check } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { FundingIndicator } from "@/components/real-time/funding-indicator";
 import type { Project } from "@shared/schema";
 
 interface SyncFundingProps {
@@ -51,14 +52,12 @@ export default function SyncFunding({ project }: SyncFundingProps) {
     <div className="bg-card rounded-lg p-4 border border-border">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-medium text-card-foreground">Blockchain Sync</h3>
+          <h3 className="text-sm font-medium text-card-foreground">Blockchain Monitoring</h3>
           <p className="text-xs text-muted-foreground">
-            Sync with BSV blockchain to get real-time funding
+            Auto-syncing every second with BSV blockchain
           </p>
         </div>
-        <Badge variant="outline" className="text-xs">
-          Live Data
-        </Badge>
+        <FundingIndicator />
       </div>
       
       <div className="space-y-3">
@@ -105,7 +104,7 @@ export default function SyncFunding({ project }: SyncFundingProps) {
         </Button>
         
         <div className="text-xs text-muted-foreground text-center">
-          Updates funding from WhatsOnChain API
+          Real-time monitoring via WhatsOnChain API
         </div>
       </div>
     </div>
