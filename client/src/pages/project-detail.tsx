@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/layout/header";
@@ -6,11 +7,32 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Calendar, Target, Users } from "lucide-react";
+import { ArrowLeft, Calendar, Target, Users, Copy, Check } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import type { Project, Funding } from "@shared/schema";
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
+  const { toast } = useToast();
+  const [copySuccess, setCopySuccess] = useState(false);
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopySuccess(true);
+      toast({
+        title: "Address Copied",
+        description: "BSV funding address copied to clipboard",
+      });
+      setTimeout(() => setCopySuccess(false), 2000);
+    } catch (err) {
+      toast({
+        title: "Copy Failed",
+        description: "Failed to copy address to clipboard",
+        variant: "destructive",
+      });
+    }
+  };
 
   const { data: project, isLoading: projectLoading } = useQuery<Project>({
     queryKey: ["/api/projects", id],
@@ -165,6 +187,39 @@ export default function ProjectDetail() {
               </CardContent>
             </Card>
 
+            {/* BSV Funding Address */}
+            {project.fundingAddress && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>BSV Funding Address</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-muted p-3 rounded-lg">
+                    <div className="flex items-center justify-between">
+                      <code className="text-sm font-mono break-all">
+                        {project.fundingAddress}
+                      </code>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => copyToClipboard(project.fundingAddress)}
+                        className="ml-2 flex-shrink-0"
+                      >
+                        {copySuccess ? (
+                          <Check className="h-4 w-4 text-green-500" />
+                        ) : (
+                          <Copy className="h-4 w-4" />
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Send BSV directly to this address to fund this project
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Project Stats */}
             <Card>
               <CardHeader>
@@ -194,6 +249,16 @@ export default function ProjectDetail() {
                     <div className="text-sm text-muted-foreground">Category</div>
                   </div>
                 </div>
+
+                {project.deployerInfo && (
+                  <div className="flex items-center gap-3">
+                    <Users className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <div className="font-medium">{project.deployerInfo}</div>
+                      <div className="text-sm text-muted-foreground">Contact</div>
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>

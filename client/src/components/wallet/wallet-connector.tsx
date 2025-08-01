@@ -16,6 +16,25 @@ export function WalletConnector({ projectName, onWalletCreated, showCreateOnly =
   const { walletInfo, isLoading, createWallet, downloadBackup, clearWallet, hasWallet } = useWallet();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
+  const [copySuccess, setCopySuccess] = useState(false);
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopySuccess(true);
+      toast({
+        title: "Address Copied",
+        description: "BSV address copied to clipboard",
+      });
+      setTimeout(() => setCopySuccess(false), 2000);
+    } catch (err) {
+      toast({
+        title: "Copy Failed",
+        description: "Failed to copy address to clipboard",
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleCreateWallet = async () => {
     try {
