@@ -184,15 +184,20 @@ export class MemStorage implements IStorage {
   }> {
     const allProjects = Array.from(this.projects.values());
     const completedProjects = allProjects.filter(p => p.status === "completed");
+    const fundedProjects = allProjects.filter(p => parseFloat(p.fundingRaised || "0") > 0);
     const allFunding = Array.from(this.funding.values());
     
-    const totalRaised = allFunding.reduce((sum, f) => sum + parseFloat(f.amount), 0);
+    // Calculate total BSV raised from actual project balances (reflects real blockchain funding)
+    const totalRaised = allProjects.reduce((sum, project) => {
+      return sum + parseFloat(project.fundingRaised || "0");
+    }, 0);
+    
     const uniqueInvestors = new Set(allFunding.map(f => f.investorId)).size;
     const successRate = allProjects.length > 0 ? 
       Math.round((completedProjects.length / allProjects.length) * 100) : 0;
 
     return {
-      projectsFunded: completedProjects.length,
+      projectsFunded: fundedProjects.length,
       bsvRaised: totalRaised.toFixed(8),
       activeInvestors: uniqueInvestors,
       successRate

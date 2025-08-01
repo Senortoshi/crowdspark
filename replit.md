@@ -39,9 +39,12 @@ Preferred communication style: Simple, everyday language.
   - Smart change detection to only update UI when balances change
   - Platform statistics update automatically with real funding data
   - Live monitoring indicator with visual feedback
+  - **Live BSV raised calculation** from actual project balances not funding records
+  - **Live investor count tracking** with automatic funding record creation
 - **API Endpoint**: `/api/projects/:id/sync-blockchain` fetches actual BSV balances
 - **Performance**: Only invalidates cache when actual funding changes detected
 - **Result**: Platform reflects blockchain funding changes within 1 second of transaction confirmation
+- **Stats**: Platform stats now show live BSV raised (₿0.00001000) and investor counts
 
 ### SHUAllet.js Wallet Integration - Complete Implementation
 - **Date**: August 1, 2025  
