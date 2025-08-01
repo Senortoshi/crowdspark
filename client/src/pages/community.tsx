@@ -31,8 +31,8 @@ export default function Community() {
               </p>
 
               <blockquote className="border-l-4 border-primary pl-6 my-8 italic text-muted-foreground">
-                "I've developed a new open-source P2P e-cash system called Bitcoin. It's completely decentralized, with no central server or trusted parties, because everything is based on crypto proof instead of trust."
-                <footer className="text-sm mt-2 font-semibold text-primary">— Satoshi Nakamoto, 2009</footer>
+                "I've developed a new open-source P2P e-cash system called Bitcoin. It's completely decentralized, with no central server or trusted parties, because everything is based on crypto proof instead of trust. Give it a try, or take a look at the screenshots and design paper."
+                <footer className="text-sm mt-2 font-semibold text-primary">— Satoshi Nakamoto</footer>
               </blockquote>
 
               <p className="text-lg text-card-foreground leading-relaxed mb-6">
