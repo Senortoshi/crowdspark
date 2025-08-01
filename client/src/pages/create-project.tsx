@@ -74,6 +74,12 @@ export default function CreateProject() {
         <div className="stars-twinkle star-twinkle-6"></div>
         <div className="stars-twinkle star-twinkle-7"></div>
         <div className="stars-twinkle star-twinkle-8"></div>
+        <div className="shooting-star shooting-star-1"></div>
+        <div className="shooting-star shooting-star-2"></div>
+        <div className="shooting-star shooting-star-3"></div>
+        <div className="shooting-star shooting-star-4"></div>
+        <div className="shooting-star shooting-star-5"></div>
+        <div className="shooting-star shooting-star-6"></div>
       </div>
       <div className="relative z-10">
         <Header />
