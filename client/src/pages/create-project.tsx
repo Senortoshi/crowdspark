@@ -276,7 +276,7 @@ export default function CreateProject() {
                   size="lg"
                   disabled={createProjectMutation.isPending}
                 >
-                  {createProjectMutation.isPending ? "Creating Project & Generating BSV Address..." : "Submit Project Proposal & Generate BSV Address"}
+                  {createProjectMutation.isPending ? "Submitting..." : "Submit Project"}
                 </Button>
               </form>
             </Form>
