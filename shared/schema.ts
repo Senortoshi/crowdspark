@@ -51,12 +51,12 @@ export interface Milestone {
 export const insertProjectSchema = createInsertSchema(projects).omit({
   id: true,
   fundingRaised: true,
+  fundingAddress: true, // Will be auto-generated
   createdAt: true,
   updatedAt: true,
 }).extend({
   fundingGoal: z.string().min(1, "Funding goal is required"),
   timeline: z.number().min(1, "Timeline must be at least 1 week"),
-  fundingAddress: z.string().min(26, "Valid BSV address required").max(64),
   deployerInfo: z.string().optional(),
 });
 

@@ -10,27 +10,29 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 1, 2025)
 
-### SHUAllet.js Wallet Integration
+### SHUAllet.js Wallet Integration - Updated Architecture
 - **Date**: August 1, 2025  
-- **Feature**: Integrated SHUAllet.js browser wallet plugin for BSV transactions
+- **Feature**: Automatic BSV wallet generation per project submission
 - **Implementation**:
   - Downloaded SHUAllet.js, BSV library, and message signing components from GitHub
   - Created `useWallet()` React hook for wallet management
   - Built `WalletConnector` component for wallet creation and management
   - Added funding address and deployer info fields to project schema
-  - Integrated wallet creation directly into project submission flow
+  - **Updated**: Removed manual wallet creation - now auto-generates unique address per project
+  - **Updated**: Removed wallet access from header - only available during project creation
 - **Security Features**:
   - Private keys stored locally in browser only (never sent to server)
-  - JSON backup download functionality for user security
+  - JSON backup download functionality automatically triggered on project submission
   - Platform stores only project details, funding addresses, and deployer info
   - No private key access by platform (user-controlled wallet)
+  - **One address per project** - cannot be combined with other projects
 - **Files Modified**: 
   - Added `client/public/scripts/` with SHUAllet components
   - Created `client/src/hooks/use-wallet.tsx`
   - Created `client/src/components/wallet/wallet-connector.tsx`
   - Updated `shared/schema.ts` with `fundingAddress` and `deployerInfo` fields
-  - Modified `client/src/pages/create-project.tsx` with wallet integration
-  - Updated `client/src/components/layout/header.tsx` with wallet access
+  - Modified `client/src/pages/create-project.tsx` with automatic wallet generation
+  - **Updated**: Removed wallet access from `client/src/components/layout/header.tsx`
 
 ### Scientifically Accurate Meteor Effects
 - **Date**: August 1, 2025

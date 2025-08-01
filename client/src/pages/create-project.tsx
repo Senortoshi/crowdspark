@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import ShootingStars from "@/components/effects/shooting-stars";
-import { WalletConnector } from "@/components/wallet/wallet-connector";
+import { useWallet } from "@/hooks/use-wallet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -38,26 +38,37 @@ export default function CreateProject() {
       fundingGoal: "",
       timeline: 8,
       creatorId: "temp-user-id", // TODO: Replace with actual user ID from auth
-      fundingAddress: "",
       deployerInfo: "",
       milestones: [],
       images: [],
     },
   });
 
-  const handleWalletCreated = (address: string) => {
-    form.setValue("fundingAddress", address);
-  };
+  const { createWallet, downloadBackup } = useWallet();
 
   const createProjectMutation = useMutation({
     mutationFn: async (data: InsertProject) => {
-      const response = await apiRequest("POST", "/api/projects", data);
-      return response.json();
+      // Generate unique BSV address for this project
+      const wallet = createWallet();
+      const projectData = {
+        ...data,
+        fundingAddress: wallet.address,
+      };
+
+      const response = await apiRequest("POST", "/api/projects", projectData);
+      const project = await response.json();
+
+      // Auto-download wallet backup with project name
+      setTimeout(() => {
+        downloadBackup(data.title || `project-${Date.now()}`);
+      }, 500);
+
+      return project;
     },
     onSuccess: (project) => {
       toast({
-        title: "Project created successfully!",
-        description: "Your project has been submitted and is now live.",
+        title: "Project Created Successfully!",
+        description: "Your project is live with a unique BSV funding address. Wallet backup downloaded automatically.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
       setLocation(`/projects/${project.id}`);
@@ -218,60 +229,34 @@ export default function CreateProject() {
                   />
                 </div>
 
-                {/* Wallet Integration Section */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium">Funding Wallet</h3>
+                {/* Contact Information */}
+                <FormField
+                  control={form.control}
+                  name="deployerInfo"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Contact Information (Optional)</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Email or other contact method for backers"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        How should backers contact you? This information will be public.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Auto-Generated Wallet Info */}
+                <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+                  <h3 className="text-lg font-medium text-primary mb-2">🪙 Automatic BSV Wallet Generation</h3>
                   <p className="text-sm text-muted-foreground">
-                    Create a BSV wallet address to receive project funding. Your private keys remain secure and only you will have access.
+                    When you submit this project, a unique BSV wallet address will be automatically created for funding. 
+                    Your wallet backup will be downloaded immediately for security. Each project gets its own dedicated address.
                   </p>
-                  
-                  <WalletConnector 
-                    projectName={form.watch("title") || "project"}
-                    onWalletCreated={handleWalletCreated}
-                    showCreateOnly={!form.watch("fundingAddress")}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="fundingAddress"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Funding Address</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="BSV address will appear here after wallet creation" 
-                            {...field}
-                            readOnly
-                            className="bg-muted"
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          This BSV address will receive all project funding
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="deployerInfo"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Contact Information (Optional)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Email or other contact method for backers"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          How should backers contact you? This information will be public.
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
                 </div>
 
                 <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
@@ -284,16 +269,10 @@ export default function CreateProject() {
                   type="submit" 
                   className="w-full" 
                   size="lg"
-                  disabled={createProjectMutation.isPending || !form.watch("fundingAddress")}
+                  disabled={createProjectMutation.isPending}
                 >
-                  {createProjectMutation.isPending ? "Creating..." : "Submit Project Proposal"}
+                  {createProjectMutation.isPending ? "Creating Project & Wallet..." : "Submit Project Proposal"}
                 </Button>
-                
-                {!form.watch("fundingAddress") && (
-                  <p className="text-sm text-muted-foreground text-center">
-                    Please create a funding wallet before submitting your project
-                  </p>
-                )}
               </form>
             </Form>
           </CardContent>
