@@ -1,7 +1,14 @@
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { useLocation } from "wouter";
 
 export default function Community() {
+  const [, navigate] = useLocation();
+
+  const handleLaunchProject = () => {
+    navigate("/create-project");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -56,11 +63,17 @@ export default function Community() {
                 Let's remain relentless in our pursuit of progress and fearless in our ambition. This is our community, BSVer, and we're grateful you're here!
               </p>
 
-              <div className="mt-8 p-6 bg-background rounded-lg border border-border text-center">
-                <h3 className="text-2xl font-bold text-primary mb-4">Welcome Home, BSVer</h3>
-                <p className="text-muted-foreground">
+              <div 
+                onClick={handleLaunchProject}
+                className="mt-8 p-8 bg-gradient-to-r from-primary/20 to-primary/10 rounded-lg border-2 border-primary hover:border-primary/80 text-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 group"
+              >
+                <h3 className="text-3xl font-bold text-primary mb-4 group-hover:scale-105 transition-transform duration-300">Welcome Home, BSVer</h3>
+                <p className="text-lg text-card-foreground font-medium">
                   Together, we're building the future of Bitcoin SV—one project, one contribution, one innovation at a time.
                 </p>
+                <div className="mt-4 text-primary font-semibold group-hover:text-primary/80 transition-colors duration-300">
+                  Click here to launch your project →
+                </div>
               </div>
             </div>
           </div>
