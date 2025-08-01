@@ -50,7 +50,16 @@ export default function Home() {
                     <div className="text-4xl">₿</div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold text-card-foreground mb-2">{project.title}</h3>
+                    <div className="flex justify-between items-start mb-3">
+                      <h3 className="text-xl font-semibold text-card-foreground">{project.title}</h3>
+                      <div className="text-xs text-muted-foreground whitespace-nowrap ml-2">
+                        {project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric'
+                        }) : 'New'}
+                      </div>
+                    </div>
                     <p className="text-muted-foreground mb-4 line-clamp-3">{project.description}</p>
                     
                     <div className="mb-4">

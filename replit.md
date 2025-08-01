@@ -22,6 +22,13 @@ Preferred communication style: Simple, everyday language.
 - **Implementation**: Creates backup JSON file immediately after wallet generation with proper error handling
 - **Result**: Wallet backups now download reliably to user's Downloads folder upon project submission
 
+### Project Creation Timestamps
+- **Date**: August 1, 2025
+- **Feature**: Added visible creation timestamps to all project displays
+- **Implementation**: Shows formatted creation date/time on project cards and home page
+- **Display Format**: "Created Aug 1, 2025, 6:03 AM" for full details and "Aug 1, 2025" for compact view
+- **Location**: Visible on both home page featured projects and dedicated projects page
+
 ### SHUAllet.js Wallet Integration - Complete Implementation
 - **Date**: August 1, 2025  
 - **Feature**: Full BSV wallet management system with sending capabilities

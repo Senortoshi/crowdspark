@@ -32,9 +32,18 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               </Badge>
             </div>
             
-            <h3 className="text-xl font-semibold text-card-foreground mb-2 line-clamp-2">
-              {project.title}
-            </h3>
+            <div className="flex justify-between items-start mb-2">
+              <h3 className="text-xl font-semibold text-card-foreground line-clamp-2 flex-1">
+                {project.title}
+              </h3>
+              <div className="text-xs text-muted-foreground whitespace-nowrap ml-3 mt-1">
+                {project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric'
+                }) : 'New'}
+              </div>
+            </div>
             
             <p className="text-muted-foreground mb-4 line-clamp-3">
               {project.description}
@@ -62,6 +71,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className="text-lg font-semibold text-card-foreground">
                   ₿{parseFloat(project.fundingGoal).toFixed(8)}
                 </div>
+              </div>
+            </div>
+            
+            {/* Creation timestamp at bottom */}
+            <div className="mt-3 pt-3 border-t border-border">
+              <div className="text-xs text-muted-foreground text-center">
+                Created {project.createdAt ? new Date(project.createdAt).toLocaleString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  hour12: true
+                }) : 'recently'}
               </div>
             </div>
           </div>
