@@ -171,13 +171,17 @@ export default function ProjectDetail() {
                   <Progress value={fundingProgress} className="h-3" />
                 </div>
                 
-                <div className="grid grid-cols-2 gap-4 text-center">
+                <div className="grid grid-cols-2 gap-6 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-primary">₿{project.fundingRaised || "0"}</div>
+                    <div className="text-xl font-bold text-primary break-all">
+                      ₿{parseFloat(project.fundingRaised || "0").toFixed(4)}
+                    </div>
                     <div className="text-sm text-muted-foreground">Raised</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-primary">₿{project.fundingGoal}</div>
+                    <div className="text-xl font-bold text-primary break-all">
+                      ₿{parseFloat(project.fundingGoal).toFixed(4)}
+                    </div>
                     <div className="text-sm text-muted-foreground">Goal</div>
                   </div>
                 </div>

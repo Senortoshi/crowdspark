@@ -94,15 +94,15 @@ export function WalletManager({
             <Input 
               value={address} 
               readOnly 
-              className="font-mono text-sm"
+              className="font-mono text-xs break-all pr-2"
             />
-            <Button size="sm" variant="outline" onClick={copyAddress}>
+            <Button size="sm" variant="outline" onClick={copyAddress} className="flex-shrink-0">
               <Copy className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <Button 
             variant="outline" 
             onClick={onDownloadBackup}
