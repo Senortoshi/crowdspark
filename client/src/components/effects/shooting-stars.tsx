@@ -67,22 +67,22 @@ export default function ShootingStars() {
         shootingStar.style.left = `${endX}%`;
         shootingStar.style.top = `${endY}%`;
         
-        // Fade out near the end
+        // Fade out near the end (meteors fade quickly as they burn up)
         setTimeout(() => {
           shootingStar.style.opacity = '0';
-        }, 2800); // Start fading at 70% of animation
+        }, 800); // Start fading at 67% of animation (realistic burn-up)
       }, 50);
       
       // Remove after animation completes
       setTimeout(() => {
         shootingStar.remove();
-      }, 3500);
+      }, 1500);
     };
 
     const scheduleNextStar = () => {
-      // Random interval between 12-35 seconds (realistic meteor frequency)
-      const minDelay = 12000;  // 12 seconds
-      const maxDelay = 35000; // 35 seconds
+      // Random interval between 5-20 seconds (realistic sporadic meteor frequency)
+      const minDelay = 5000;   // 5 seconds
+      const maxDelay = 20000;  // 20 seconds
       const randomDelay = Math.random() * (maxDelay - minDelay) + minDelay;
       
       setTimeout(() => {
@@ -92,7 +92,7 @@ export default function ShootingStars() {
     };
 
     // Start the first shooting star after a random initial delay
-    const initialDelay = Math.random() * 10000 + 3000; // 3-13 seconds
+    const initialDelay = Math.random() * 8000 + 2000; // 2-10 seconds
     setTimeout(() => {
       createShootingStar();
       scheduleNextStar();

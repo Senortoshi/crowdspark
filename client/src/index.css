@@ -454,13 +454,13 @@
 /* Dynamic shooting star class for JavaScript-controlled appearance */
 .shooting-star-dynamic {
   position: absolute;
-  width: 2px;
-  height: 2px;
-  background: #ffffff;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #ffffff 0%, #e8f4ff 40%, rgba(255,255,255,0.9) 70%, rgba(255,255,255,0.3) 100%);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  box-shadow: 0 0 3px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.4);
 }
 
 .shooting-star-dynamic::before {
@@ -468,21 +468,43 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 25px;
-  height: 1px;
+  width: 80px;
+  height: 2px;
   background: linear-gradient(-90deg, 
-    rgba(255,255,255,0.8) 0%, 
-    rgba(255,255,255,0.4) 40%, 
-    rgba(255,255,255,0.1) 70%, 
+    rgba(255,255,255,0.95) 0%, 
+    rgba(255,255,255,0.85) 15%, 
+    rgba(232,244,255,0.7) 30%, 
+    rgba(255,255,255,0.5) 50%, 
+    rgba(255,255,255,0.25) 70%, 
+    rgba(255,255,255,0.1) 85%, 
     transparent 100%);
   transform: translate(-50%, -50%);
   border-radius: 1px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.shooting-star-dynamic::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(-90deg, 
+    rgba(255,255,255,0.7) 0%, 
+    rgba(232,244,255,0.5) 30%, 
+    rgba(255,255,255,0.3) 60%, 
+    transparent 100%);
+  transform: translate(-50%, -50%);
+  border-radius: 0.5px;
+  filter: blur(0.5px);
 }
 
 /* Shooting star animation - will be dynamically positioned via JavaScript */
 .shooting-star-active {
-  transition: left 3s linear, top 3s linear, opacity 3s ease-out;
+  transition: left 1.2s linear, top 1.2s linear, opacity 1.5s ease-out;
   opacity: 1 !important;
+  filter: brightness(1.3);
 }
 
 
