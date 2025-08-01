@@ -33,8 +33,11 @@ The backend follows a RESTful API design with Express.js:
 
 ### Data Management
 
-- **ORM**: Drizzle ORM with PostgreSQL for type-safe database operations
+- **Database**: PostgreSQL with Neon serverless hosting for scalability and reliability
+- **ORM**: Drizzle ORM with PostgreSQL for type-safe database operations  
 - **Schema Design**: Well-structured tables for projects, funding records, and users with proper relationships
+- **Relations**: Explicit modeling of relationships between users, projects, and funding records
+- **Storage Layer**: DatabaseStorage implementation replacing in-memory storage for production-ready persistence
 - **Validation**: Zod schemas for runtime type checking and API validation
 - **Data Types**: Support for BSV amounts using decimal precision, JSON fields for complex data like milestones and images
 

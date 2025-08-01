@@ -1,4 +1,7 @@
 import { type Project, type InsertProject, type Funding, type InsertFunding, type User, type InsertUser } from "@shared/schema";
+import { users, projects, funding } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc, count, sum } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -187,4 +190,117 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  async getProject(id: string): Promise<Project | undefined> {
+    const [project] = await db.select().from(projects).where(eq(projects.id, id));
+    return project || undefined;
+  }
+
+  async getProjects(category?: string): Promise<Project[]> {
+    if (category) {
+      return await db.select().from(projects).where(eq(projects.category, category)).orderBy(desc(projects.createdAt));
+    }
+    return await db.select().from(projects).orderBy(desc(projects.createdAt));
+  }
+
+  async createProject(insertProject: InsertProject): Promise<Project> {
+    const [project] = await db
+      .insert(projects)
+      .values(insertProject)
+      .returning();
+    return project;
+  }
+
+  async updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined> {
+    const [project] = await db
+      .update(projects)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(projects.id, id))
+      .returning();
+    return project || undefined;
+  }
+
+  async deleteProject(id: string): Promise<boolean> {
+    const result = await db.delete(projects).where(eq(projects.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async getFundingForProject(projectId: string): Promise<Funding[]> {
+    return await db.select().from(funding).where(eq(funding.projectId, projectId)).orderBy(desc(funding.createdAt));
+  }
+
+  async createFunding(insertFunding: InsertFunding): Promise<Funding> {
+    const [fundingRecord] = await db
+      .insert(funding)
+      .values(insertFunding)
+      .returning();
+    return fundingRecord;
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  async getProjectStats(): Promise<{
+    projectsFunded: number;
+    bsvRaised: string;
+    activeInvestors: number;
+    successRate: number;
+  }> {
+    const [projectsCount] = await db.select({ count: count() }).from(projects);
+    const [completedCount] = await db.select({ count: count() }).from(projects).where(eq(projects.status, "completed"));
+    const [totalRaised] = await db.select({ total: sum(funding.amount) }).from(funding);
+    const uniqueInvestors = await db.selectDistinct({ id: funding.investorId }).from(funding);
+    const investorsCount = uniqueInvestors.length;
+
+    const successRate = projectsCount.count > 0 ? 
+      Math.round((completedCount.count / projectsCount.count) * 100) : 0;
+
+    return {
+      projectsFunded: completedCount.count,
+      bsvRaised: totalRaised.total || "0.00000000",
+      activeInvestors: investorsCount,
+      successRate
+    };
+  }
+
+  async getCategoryStats(): Promise<{
+    ideas: number;
+    fundingRequired: number;
+    inProgress: number;
+    completed: number;
+  }> {
+    const [ideas] = await db.select({ count: count() }).from(projects).where(eq(projects.category, "ideas"));
+    const [fundingRequired] = await db.select({ count: count() }).from(projects).where(eq(projects.category, "funding-required"));
+    const [inProgress] = await db.select({ count: count() }).from(projects).where(eq(projects.category, "in-progress"));
+    const [completed] = await db.select({ count: count() }).from(projects).where(eq(projects.category, "completed"));
+
+    return {
+      ideas: ideas.count,
+      fundingRequired: fundingRequired.count,
+      inProgress: inProgress.count,
+      completed: completed.count,
+    };
+  }
+}
+
+export const storage = new DatabaseStorage();

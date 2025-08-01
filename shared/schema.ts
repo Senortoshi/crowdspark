@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { sql, relations } from "drizzle-orm";
 import { pgTable, text, varchar, decimal, integer, timestamp, json } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -72,6 +72,31 @@ export type InsertFunding = z.infer<typeof insertFundingSchema>;
 export type Funding = typeof funding.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Relations
+export const projectsRelations = relations(projects, ({ many, one }) => ({
+  funding: many(funding),
+  creator: one(users, {
+    fields: [projects.creatorId],
+    references: [users.id],
+  }),
+}));
+
+export const fundingRelations = relations(funding, ({ one }) => ({
+  project: one(projects, {
+    fields: [funding.projectId],
+    references: [projects.id],
+  }),
+  investor: one(users, {
+    fields: [funding.investorId],
+    references: [users.id],
+  }),
+}));
+
+export const usersRelations = relations(users, ({ many }) => ({
+  createdProjects: many(projects),
+  investments: many(funding),
+}));
 
 export const projectCategories = [
   { id: "ideas", name: "Ideas", description: "If you have an idea for a feature, task, or service, this is the place to pitch it for discussion." },
