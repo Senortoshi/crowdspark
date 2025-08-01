@@ -1,24 +1,7 @@
 import { Link } from "wouter";
 
 export default function Footer() {
-  const footerSections = [
-    {
-      title: "Community",
-      links: [
-        { name: "Guidelines", href: "#guidelines" },
-        { name: "Support", href: "#support" },
-        { name: "Blog", href: "#blog" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Terms of Service", href: "#terms" },
-        { name: "Privacy Policy", href: "#privacy" },
-        { name: "Cookie Policy", href: "#cookies" },
-      ],
-    },
-  ];
+  const footerSections = [];
 
   return (
     <footer className="bg-card py-12 border-t border-border">
