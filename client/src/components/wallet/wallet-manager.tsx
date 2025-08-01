@@ -102,11 +102,12 @@ export function WalletManager({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className="flex flex-col gap-2">
           <Button 
             variant="outline" 
             onClick={onDownloadBackup}
-            className="flex-1"
+            className="w-full"
+            size="sm"
           >
             <Download className="h-4 w-4 mr-2" />
             Download Backup
@@ -115,7 +116,7 @@ export function WalletManager({
           {onSendBSV && (
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="flex-1">
+                <Button className="w-full" size="sm">
                   <Send className="h-4 w-4 mr-2" />
                   Send BSV
                 </Button>
