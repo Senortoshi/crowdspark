@@ -82,26 +82,53 @@ export default function CreateProject() {
         const project = await response.json();
         console.log('Project created successfully:', project);
 
-        // Auto-download wallet backup with project name after a brief delay
-        console.log('Triggering wallet backup download...');
-        setTimeout(() => {
-          const downloadSuccess = downloadBackup(data.title || `project-${Date.now()}`);
+        // Create and download wallet backup immediately with wallet data
+        console.log('Creating wallet backup for project:', data.title);
+        try {
+          const backupName = `${data.title || 'project'}_funding_wallet_${wallet.address.slice(0, 8)}`;
+          const backup = {
+            address: wallet.address,
+            privateKey: wallet.privateKey,
+            publicKey: wallet.publicKey,
+            network: 'mainnet',
+            timestamp: new Date().toISOString(),
+            name: backupName
+          };
           
-          if (!downloadSuccess) {
-            console.warn('Wallet backup download may have failed');
-            // Show toast notification to user
+          const dataStr = JSON.stringify(backup, null, 2);
+          const dataBlob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(dataBlob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${backupName}.json`;
+          
+          // Trigger download immediately
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          
+          console.log('Wallet backup downloaded successfully:', backupName);
+          
+          // Show success notification
+          setTimeout(() => {
             toast({
-              title: "Wallet Backup",
-              description: "Please manually download your wallet backup from the project page for security.",
+              title: "Wallet Backup Downloaded",
+              description: "Your BSV wallet backup has been saved to your Downloads folder. Keep it safe!",
+            });
+          }, 500);
+          
+        } catch (backupError) {
+          console.error('Backup download failed:', backupError);
+          // Show error notification
+          setTimeout(() => {
+            toast({
+              title: "Backup Download Failed",
+              description: "Please manually download your wallet backup from the project page.",
               variant: "destructive",
             });
-          } else {
-            toast({
-              title: "Wallet Created",
-              description: "Your wallet backup has been downloaded automatically. Keep it safe!",
-            });
-          }
-        }, 200);
+          }, 500);
+        }
 
         return project;
       } catch (error) {
@@ -112,7 +139,7 @@ export default function CreateProject() {
     onSuccess: (project) => {
       toast({
         title: "Project Created Successfully!",
-        description: `Your project is live with BSV address: ${project.fundingAddress?.slice(0, 8)}...${project.fundingAddress?.slice(-8)}. Wallet backup downloaded.`,
+        description: `Your project is live with BSV address: ${project.fundingAddress?.slice(0, 8)}...${project.fundingAddress?.slice(-8)}`,
       });
       // Invalidate all related caches to update stats in real-time
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
