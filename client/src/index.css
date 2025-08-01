@@ -131,99 +131,117 @@
   background: hsl(0, 0%, 40%);
 }
 
-/* Starry Background Effect inspired by Grok.com */
-.starry-bg {
-  position: relative;
-  background: #0A0A0A !important; /* Grok's near-black background */
-  overflow: hidden; /* Hide stars that move out of bounds */
-  min-height: 100vh; /* Full section height */
+/* Professional Starfield Background - Grok.com Style */
+.starfield-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  z-index: -1;
 }
 
-/* Stars */
-.star {
+.stars {
   position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #FFFFFF; /* White stars */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer 1: Small distant stars */
+.stars-1 {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 200px 180px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 240px 50px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 280px 140px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 320px 90px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 360px 160px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 400px 20px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 440px 110px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 480px 170px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 520px 60px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 560px 130px, rgba(255,255,255,0.7), transparent);
+  background-repeat: repeat;
+  background-size: 600px 400px;
+  animation: starfield-move-1 120s linear infinite;
+}
+
+/* Layer 2: Medium stars */
+.stars-2 {
+  background-image: 
+    radial-gradient(2px 2px at 30px 50px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 80px 100px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 150px 20px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 220px 150px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 300px 80px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 380px 180px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 450px 40px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 520px 120px, rgba(255,255,255,0.7), transparent);
+  background-repeat: repeat;
+  background-size: 800px 600px;
+  animation: starfield-move-2 80s linear infinite;
+}
+
+/* Layer 3: Large bright stars */
+.stars-3 {
+  background-image: 
+    radial-gradient(3px 3px at 60px 80px, rgba(255,255,255,1), transparent),
+    radial-gradient(3px 3px at 180px 40px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(3px 3px at 320px 160px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(3px 3px at 480px 20px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(3px 3px at 640px 120px, rgba(255,255,255,1), transparent);
+  background-repeat: repeat;
+  background-size: 1000px 800px;
+  animation: starfield-move-3 50s linear infinite;
+}
+
+/* Parallax movement animations */
+@keyframes starfield-move-1 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-400px); }
+}
+
+@keyframes starfield-move-2 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-600px); }
+}
+
+@keyframes starfield-move-3 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-800px); }
+}
+
+/* Twinkling effect for some stars */
+.stars-twinkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: twinkle-effect 3s ease-in-out infinite;
 }
 
-/* Twinkling Animation */
-@keyframes twinkle {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+@keyframes twinkle-effect {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
 }
 
-/* Shooting Star Tails */
-.star::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 200px;
-  height: 1px;
-  background: linear-gradient(90deg, #D3D3D3, transparent); /* Light gray tail */
-}
+/* Individual twinkling stars positioned across screen */
+.star-twinkle-1 { top: 10%; left: 15%; animation-delay: 0s; }
+.star-twinkle-2 { top: 25%; left: 45%; animation-delay: 1s; }
+.star-twinkle-3 { top: 40%; left: 75%; animation-delay: 2s; }
+.star-twinkle-4 { top: 60%; left: 25%; animation-delay: 1.5s; }
+.star-twinkle-5 { top: 80%; left: 65%; animation-delay: 0.5s; }
+.star-twinkle-6 { top: 15%; left: 85%; animation-delay: 2.5s; }
+.star-twinkle-7 { top: 35%; left: 5%; animation-delay: 1.2s; }
+.star-twinkle-8 { top: 70%; left: 90%; animation-delay: 0.8s; }
 
-/* Twinkling Stars (10 static stars) */
-.star:nth-child(1) { top: 15%; left: 10%; animation: twinkle 1.5s ease-in-out infinite; }
-.star:nth-child(2) { top: 25%; left: 20%; animation: twinkle 1.8s ease-in-out infinite; animation-delay: 0.3s; }
-.star:nth-child(3) { top: 35%; left: 30%; animation: twinkle 2.0s ease-in-out infinite; animation-delay: 0.6s; }
-.star:nth-child(4) { top: 45%; left: 40%; animation: twinkle 2.2s ease-in-out infinite; animation-delay: 0.9s; }
-.star:nth-child(5) { top: 55%; left: 50%; animation: twinkle 1.7s ease-in-out infinite; animation-delay: 1.2s; }
-.star:nth-child(6) { top: 65%; left: 60%; animation: twinkle 2.5s ease-in-out infinite; animation-delay: 1.5s; }
-.star:nth-child(7) { top: 75%; left: 70%; animation: twinkle 1.9s ease-in-out infinite; animation-delay: 1.8s; }
-.star:nth-child(8) { top: 85%; left: 80%; animation: twinkle 2.1s ease-in-out infinite; animation-delay: 2.1s; }
-.star:nth-child(9) { top: 20%; left: 90%; animation: twinkle 1.6s ease-in-out infinite; animation-delay: 2.4s; }
-.star:nth-child(10) { top: 30%; left: 15%; animation: twinkle 2.3s ease-in-out infinite; animation-delay: 2.7s; }
 
-/* Shooting Stars (5 stars, 10-second cycle) */
-.star:nth-child(11) { top: 10%; right: 10%; left: initial; animation: shoot 1s linear infinite; animation-delay: 0s; }
-.star:nth-child(12) { top: 20%; right: 20%; left: initial; animation: shoot 1s linear infinite; animation-delay: 2s; }
-.star:nth-child(13) { top: 30%; right: 30%; left: initial; animation: shoot 1s linear infinite; animation-delay: 4s; }
-.star:nth-child(14) { top: 40%; right: 40%; left: initial; animation: shoot 1s linear infinite; animation-delay: 6s; }
-.star:nth-child(15) { top: 50%; right: 50%; left: initial; animation: shoot 1s linear infinite; animation-delay: 8s; }
-
-/* Shooting Star Animation Keyframes */
-@keyframes shoot {
-  0% {
-    transform: rotate(315deg) translateX(0);
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(315deg) translateX(-1000px);
-    opacity: 0;
-  }
-}
-
-/* Ensure content stays readable over starry background */
-.starry-bg > div {
-  position: relative;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.7); /* Semi-transparent black overlay */
-  border-radius: 10px;
-  padding: 20px;
-}
-
-/* Override for cards and specific content areas */
-.starry-bg .bg-card {
-  background: rgba(0, 0, 0, 0.8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Make text more visible on starry background */
-.starry-bg h1,
-.starry-bg h2,
-.starry-bg h3,
-.starry-bg p {
-  color: #FFFFFF !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-}
-
-.starry-bg .text-muted-foreground {
-  color: #D3D3D3 !important;
-}

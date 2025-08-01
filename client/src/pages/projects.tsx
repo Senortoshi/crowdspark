@@ -26,24 +26,22 @@ export default function Projects() {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="starfield-container">
+        <div className="stars stars-1"></div>
+        <div className="stars stars-2"></div>
+        <div className="stars stars-3"></div>
+        <div className="stars-twinkle star-twinkle-1"></div>
+        <div className="stars-twinkle star-twinkle-2"></div>
+        <div className="stars-twinkle star-twinkle-3"></div>
+        <div className="stars-twinkle star-twinkle-4"></div>
+        <div className="stars-twinkle star-twinkle-5"></div>
+        <div className="stars-twinkle star-twinkle-6"></div>
+        <div className="stars-twinkle star-twinkle-7"></div>
+        <div className="stars-twinkle star-twinkle-8"></div>
+      </div>
       <Header />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 starry-bg">
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
-        <span className="star"></span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-primary mb-4">BSV Projects</h1>
           <p className="text-muted-foreground mb-8">
