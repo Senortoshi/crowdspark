@@ -3,14 +3,6 @@ import { Link } from "wouter";
 export default function Footer() {
   const footerSections = [
     {
-      title: "Platform",
-      links: [
-        { name: "How it Works", href: "#how-it-works" },
-        { name: "Fees", href: "#fees" },
-        { name: "Security", href: "#security" },
-      ],
-    },
-    {
       title: "Community",
       links: [
         { name: "Guidelines", href: "#guidelines" },
