@@ -10,6 +10,40 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 1, 2025)
 
+### SHUAllet.js Wallet Integration
+- **Date**: August 1, 2025  
+- **Feature**: Integrated SHUAllet.js browser wallet plugin for BSV transactions
+- **Implementation**:
+  - Downloaded SHUAllet.js, BSV library, and message signing components from GitHub
+  - Created `useWallet()` React hook for wallet management
+  - Built `WalletConnector` component for wallet creation and management
+  - Added funding address and deployer info fields to project schema
+  - Integrated wallet creation directly into project submission flow
+- **Security Features**:
+  - Private keys stored locally in browser only (never sent to server)
+  - JSON backup download functionality for user security
+  - Platform stores only project details, funding addresses, and deployer info
+  - No private key access by platform (user-controlled wallet)
+- **Files Modified**: 
+  - Added `client/public/scripts/` with SHUAllet components
+  - Created `client/src/hooks/use-wallet.tsx`
+  - Created `client/src/components/wallet/wallet-connector.tsx`
+  - Updated `shared/schema.ts` with `fundingAddress` and `deployerInfo` fields
+  - Modified `client/src/pages/create-project.tsx` with wallet integration
+  - Updated `client/src/components/layout/header.tsx` with wallet access
+
+### Scientifically Accurate Meteor Effects
+- **Date**: August 1, 2025
+- **Feature**: Implemented research-based shooting star effects replacing previous implementation
+- **Specifications**: 
+  - 4px bright core representing heated plasma around particles
+  - 1.2-second duration matching real meteor visibility (~1 second)
+  - Double-layer 80px trail system representing heated atmospheric gases  
+  - Natural white/blue colors from ionized air around meteors
+  - 5-20 second intervals matching sporadic meteor frequency
+  - Quick burn-up fade mimicking real atmospheric physics
+- **Files Modified**: `client/src/index.css`, `client/src/components/effects/shooting-stars.tsx`
+
 ### Community Page Removal
 - **Date**: August 1, 2025
 - **Change**: Completely removed Community page from the platform
@@ -18,16 +52,6 @@ Preferred communication style: Simple, everyday language.
   - Deleted `client/src/pages/community.tsx`
   - Updated `client/src/App.tsx` routing
   - Modified `client/src/components/layout/header.tsx` navigation
-
-### Grok.com-inspired Starry Background Implementation
-- **Date**: August 1, 2025
-- **Feature**: Added cosmic starry background effects to Projects and Create Project pages
-- **Specifications**: 
-  - 15 stars total (10 twinkling + 5 shooting stars)
-  - Exact Grok.com color scheme (#0A0A0A background, #FFFFFF stars, #D3D3D3 tails)
-  - Precise timing cycles (1.5s-2.5s twinkling, 10-second shooting star cycle)
-  - 3px star size with proper positioning
-- **Files Modified**: `client/src/index.css`, `client/src/pages/projects.tsx`, `client/src/pages/create-project.tsx`
 
 ## System Architecture
 

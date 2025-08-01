@@ -12,6 +12,8 @@ export const projects = pgTable("projects", {
   fundingRaised: decimal("funding_raised", { precision: 20, scale: 8 }).default("0"),
   timeline: integer("timeline").notNull(), // weeks
   creatorId: varchar("creator_id").notNull(),
+  fundingAddress: varchar("funding_address", { length: 64 }).notNull(), // BSV wallet address for receiving funds
+  deployerInfo: varchar("deployer_info", { length: 500 }), // Creator contact info (optional)
   status: varchar("status", { length: 50 }).default("draft"), // draft, active, funded, completed, cancelled
   milestones: json("milestones").$type<Milestone[]>().default([]),
   images: json("images").$type<string[]>().default([]),
@@ -54,6 +56,8 @@ export const insertProjectSchema = createInsertSchema(projects).omit({
 }).extend({
   fundingGoal: z.string().min(1, "Funding goal is required"),
   timeline: z.number().min(1, "Timeline must be at least 1 week"),
+  fundingAddress: z.string().min(26, "Valid BSV address required").max(64),
+  deployerInfo: z.string().optional(),
 });
 
 export const insertFundingSchema = createInsertSchema(funding).omit({

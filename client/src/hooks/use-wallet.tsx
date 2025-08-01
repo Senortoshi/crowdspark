@@ -1,0 +1,155 @@
+import { useEffect, useState } from 'react';
+
+interface WalletInfo {
+  address: string;
+  privateKey: string;
+  publicKey: string;
+  balance: number;
+}
+
+interface WalletBackup {
+  address: string;
+  privateKey: string;
+  publicKey: string;
+  network: string;
+  timestamp: string;
+  name: string;
+}
+
+declare global {
+  interface Window {
+    bsv: any;
+    localStorage: Storage;
+  }
+}
+
+export function useWallet() {
+  const [walletInfo, setWalletInfo] = useState<WalletInfo | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Check if wallet exists in localStorage
+  const checkExistingWallet = () => {
+    const existingKey = localStorage.getItem('walletKey');
+    if (existingKey && window.bsv) {
+      try {
+        const privateKey = window.bsv.PrivateKey.fromWIF(existingKey);
+        const address = privateKey.toAddress().toString();
+        const publicKey = privateKey.toPublicKey().toString();
+        
+        setWalletInfo({
+          address,
+          privateKey: existingKey,
+          publicKey,
+          balance: 0 // Will be updated when balance is fetched
+        });
+        return true;
+      } catch (error) {
+        console.error('Error loading existing wallet:', error);
+        localStorage.removeItem('walletKey');
+      }
+    }
+    return false;
+  };
+
+  // Create new wallet
+  const createWallet = () => {
+    if (!window.bsv) {
+      throw new Error('BSV library not loaded');
+    }
+
+    setIsLoading(true);
+    try {
+      // Generate new private key
+      const privateKey = new window.bsv.PrivateKey();
+      const address = privateKey.toAddress().toString();
+      const publicKey = privateKey.toPublicKey().toString();
+      const privateKeyWIF = privateKey.toWIF();
+
+      // Store in localStorage (only private key)
+      localStorage.setItem('walletKey', privateKeyWIF);
+
+      const newWallet = {
+        address,
+        privateKey: privateKeyWIF,
+        publicKey,
+        balance: 0
+      };
+
+      setWalletInfo(newWallet);
+      return newWallet;
+    } catch (error) {
+      console.error('Error creating wallet:', error);
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Generate JSON backup for download
+  const generateBackup = (projectName?: string): WalletBackup => {
+    if (!walletInfo) {
+      throw new Error('No wallet available for backup');
+    }
+
+    const backupName = projectName 
+      ? `${projectName}_funding_wallet_${walletInfo.address.slice(0, 8)}`
+      : `bsv_wallet_${walletInfo.address.slice(0, 8)}`;
+
+    return {
+      address: walletInfo.address,
+      privateKey: walletInfo.privateKey,
+      publicKey: walletInfo.publicKey,
+      network: 'mainnet',
+      timestamp: new Date().toISOString(),
+      name: backupName
+    };
+  };
+
+  // Download wallet backup as JSON file
+  const downloadBackup = (projectName?: string) => {
+    const backup = generateBackup(projectName);
+    const dataStr = JSON.stringify(backup, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${backup.name}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  // Clear wallet (logout)
+  const clearWallet = () => {
+    localStorage.removeItem('walletKey');
+    setWalletInfo(null);
+  };
+
+  // Check for existing wallet on mount
+  useEffect(() => {
+    if (window.bsv) {
+      checkExistingWallet();
+    } else {
+      // Wait for BSV library to load
+      const checkBSV = setInterval(() => {
+        if (window.bsv) {
+          checkExistingWallet();
+          clearInterval(checkBSV);
+        }
+      }, 100);
+
+      return () => clearInterval(checkBSV);
+    }
+  }, []);
+
+  return {
+    walletInfo,
+    isLoading,
+    createWallet,
+    downloadBackup,
+    clearWallet,
+    hasWallet: !!walletInfo
+  };
+}

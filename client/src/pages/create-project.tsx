@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import ShootingStars from "@/components/effects/shooting-stars";
+import { WalletConnector } from "@/components/wallet/wallet-connector";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -14,7 +15,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { insertProjectSchema, projectCategories, type InsertProject } from "@shared/schema";
+import { insertProjectSchema, type InsertProject } from "@shared/schema";
+
+const projectCategories = [
+  { id: "ideas", name: "Ideas" },
+  { id: "funding-required", name: "Funding Required" },
+  { id: "in-progress", name: "In Progress" },
+  { id: "completed", name: "Completed" }
+];
 
 export default function CreateProject() {
   const [, setLocation] = useLocation();
@@ -30,10 +38,16 @@ export default function CreateProject() {
       fundingGoal: "",
       timeline: 8,
       creatorId: "temp-user-id", // TODO: Replace with actual user ID from auth
+      fundingAddress: "",
+      deployerInfo: "",
       milestones: [],
       images: [],
     },
   });
+
+  const handleWalletCreated = (address: string) => {
+    form.setValue("fundingAddress", address);
+  };
 
   const createProjectMutation = useMutation({
     mutationFn: async (data: InsertProject) => {
@@ -122,7 +136,7 @@ export default function CreateProject() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {projectCategories.slice(0, 2).map((category) => (
+                          {projectCategories.slice(0, 2).map((category: { id: string; name: string }) => (
                             <SelectItem key={category.id} value={category.id}>
                               {category.name}
                             </SelectItem>
@@ -204,6 +218,62 @@ export default function CreateProject() {
                   />
                 </div>
 
+                {/* Wallet Integration Section */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium">Funding Wallet</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Create a BSV wallet address to receive project funding. Your private keys remain secure and only you will have access.
+                  </p>
+                  
+                  <WalletConnector 
+                    projectName={form.watch("title") || "project"}
+                    onWalletCreated={handleWalletCreated}
+                    showCreateOnly={!form.watch("fundingAddress")}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="fundingAddress"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Funding Address</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="BSV address will appear here after wallet creation" 
+                            {...field}
+                            readOnly
+                            className="bg-muted"
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          This BSV address will receive all project funding
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="deployerInfo"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Contact Information (Optional)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="Email or other contact method for backers"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          How should backers contact you? This information will be public.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
                 <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
                   <div className="text-4xl mb-4">📷</div>
                   <p className="text-muted-foreground mb-2">Project images coming soon</p>
@@ -214,10 +284,16 @@ export default function CreateProject() {
                   type="submit" 
                   className="w-full" 
                   size="lg"
-                  disabled={createProjectMutation.isPending}
+                  disabled={createProjectMutation.isPending || !form.watch("fundingAddress")}
                 >
                   {createProjectMutation.isPending ? "Creating..." : "Submit Project Proposal"}
                 </Button>
+                
+                {!form.watch("fundingAddress") && (
+                  <p className="text-sm text-muted-foreground text-center">
+                    Please create a funding wallet before submitting your project
+                  </p>
+                )}
               </form>
             </Form>
           </CardContent>

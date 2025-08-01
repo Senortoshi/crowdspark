@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
+import { WalletConnector } from "@/components/wallet/wallet-connector";
 
 export default function Header() {
   const [location] = useLocation();
@@ -42,8 +43,9 @@ export default function Header() {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-4">
             <NavItems />
+            <WalletConnector />
             <Link href="/create-project">
               <Button className="btn-primary hover-glow">
                 Start a Project
@@ -61,6 +63,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <nav className="flex flex-col space-y-4 mt-6">
                 <NavItems onItemClick={() => setIsOpen(false)} />
+                <WalletConnector />
                 <Link href="/create-project">
                   <Button className="w-full btn-primary" onClick={() => setIsOpen(false)}>
                     Start a Project
