@@ -27,7 +27,16 @@ export default function Community() {
               </blockquote>
 
               <p className="text-lg text-card-foreground leading-relaxed mb-6">
-                This website, built by BSVers for BSVers, embodies that truth—a place where we shape the future of Bitcoin SV together.
+                These words resonate with Satoshi Nakamoto's vision, who wrote in 2009:
+              </p>
+
+              <blockquote className="border-l-4 border-primary pl-6 my-8 italic text-muted-foreground">
+                "I've developed a new open-source P2P e-cash system called Bitcoin. It's completely decentralized, with no central server or trusted parties, because everything is based on crypto proof instead of trust."
+                <footer className="text-sm mt-2 font-semibold text-primary">— Satoshi Nakamoto, 2009</footer>
+              </blockquote>
+
+              <p className="text-lg text-card-foreground leading-relaxed mb-6">
+                Like Jobs, Satoshi showed us that ordinary people can build systems to change the world—and this platform is where we carry that torch for BSV.
               </p>
 
               <p className="text-lg text-card-foreground leading-relaxed mb-6">
@@ -44,7 +53,7 @@ export default function Community() {
               </blockquote>
 
               <p className="text-lg text-card-foreground leading-relaxed mb-6">
-                Let's remain relentless in our pursuit of progress and fearless in our ambition. This is our community, BSVer, and we're grateful you're here.
+                Let's remain relentless in our pursuit of progress and fearless in our ambition. This is our community, BSVer, and we're grateful you're here!
               </p>
 
               <div className="mt-8 p-6 bg-background rounded-lg border border-border text-center">
