@@ -44,7 +44,7 @@ export default function Community() {
               </p>
 
               <p className="text-lg text-card-foreground leading-relaxed mb-6">
-                This isn't about scattered forums or distant groups. <strong>This website is our home.</strong> It's where innovators, builders, and believers in Bitcoin SV unite to create something meaningful. Dive into the projects, share your vision, or support the next breakthrough with BSV.
+                This isn't about scattered forums or distant groups. <strong className="text-card-foreground">This website is our home.</strong> It's where innovators, builders, and believers in Bitcoin SV unite to create something meaningful. Dive into the projects, share your vision, or support the next breakthrough with BSV.
               </p>
 
               <blockquote className="border-l-4 border-primary pl-6 my-8 italic text-muted-foreground">
