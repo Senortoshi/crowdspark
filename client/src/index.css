@@ -130,3 +130,95 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(0, 0%, 40%);
 }
+
+/* Starry Background Effect inspired by Grok.com */
+.starry-bg {
+  position: relative;
+  background: #0A0A0A !important; /* Grok's near-black background */
+  overflow: hidden; /* Hide stars that move out of bounds */
+  min-height: 100vh; /* Full section height */
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #FFFFFF; /* White stars like Grok */
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: twinkle 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Twinkling Animation for Stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Shooting Star Tails */
+.star::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, #D3D3D3, transparent); /* Light gray tail like Grok */
+}
+
+/* Shooting Star Animation */
+.star:nth-child(1) { top: 10%; right: 10%; left: initial; animation: shoot 1s linear infinite; animation-delay: 0s; }
+.star:nth-child(2) { top: 20%; right: 20%; left: initial; animation: shoot 2s linear infinite; animation-delay: 0.5s; }
+.star:nth-child(3) { top: 30%; right: 30%; left: initial; animation: shoot 1.5s linear infinite; animation-delay: 1s; }
+.star:nth-child(4) { top: 40%; right: 40%; left: initial; animation: shoot 2.5s linear infinite; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 50%; right: 50%; left: initial; animation: shoot 1.2s linear infinite; animation-delay: 2s; }
+.star:nth-child(6) { top: 60%; left: 10%; animation: twinkle 1.8s ease-in-out infinite; } /* Static twinkling star */
+.star:nth-child(7) { top: 70%; left: 20%; animation: twinkle 2.2s ease-in-out infinite; } /* Static twinkling star */
+.star:nth-child(8) { top: 80%; left: 30%; animation: twinkle 1.5s ease-in-out infinite; } /* Static twinkling star */
+.star:nth-child(9) { top: 90%; left: 40%; animation: twinkle 2s ease-in-out infinite; } /* Static twinkling star */
+.star:nth-child(10) { top: 50%; left: 50%; animation: twinkle 1.7s ease-in-out infinite; } /* Static twinkling star */
+
+/* Shooting Star Animation Keyframes */
+@keyframes shoot {
+  0% {
+    transform: rotate(315deg) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(315deg) translateX(-1000px);
+    opacity: 0;
+  }
+}
+
+/* Ensure content stays readable over starry background */
+.starry-bg > div {
+  position: relative;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.7); /* Semi-transparent black overlay */
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Override for cards and specific content areas */
+.starry-bg .bg-card {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Make text more visible on starry background */
+.starry-bg h1,
+.starry-bg h2,
+.starry-bg h3,
+.starry-bg p {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.starry-bg .text-muted-foreground {
+  color: #D3D3D3 !important;
+}

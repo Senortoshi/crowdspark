@@ -13,7 +13,17 @@ export default function Community() {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="py-20">
+      <main className="py-20 starry-bg">
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
+        <span className="star"></span>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-5xl font-bold text-primary mb-6">Welcome to Our Community</h1>
