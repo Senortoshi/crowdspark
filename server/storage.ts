@@ -123,6 +123,32 @@ export class MemStorage implements IStorage {
     return funding;
   }
 
+  async updateProjectFundingFromBlockchain(projectId: string, actualBalance: string): Promise<Project | undefined> {
+    const project = this.projects.get(projectId);
+    if (!project) return undefined;
+    
+    const previousBalance = parseFloat(project.fundingRaised || "0");
+    const currentBalance = parseFloat(actualBalance);
+    
+    // Create funding record for new blockchain funding
+    if (currentBalance > previousBalance) {
+      const newFunding = currentBalance - previousBalance;
+      await this.createFunding({
+        projectId,
+        investorId: "blockchain-investor",
+        amount: newFunding.toFixed(8)
+      });
+    }
+    
+    const updatedProject = {
+      ...project,
+      fundingRaised: actualBalance,
+      updatedAt: new Date()
+    };
+    this.projects.set(projectId, updatedProject);
+    return updatedProject;
+  }
+
   async getUser(id: string): Promise<User | undefined> {
     return this.users.get(id);
   }
