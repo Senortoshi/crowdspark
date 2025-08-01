@@ -48,22 +48,29 @@ export default function CreateProject() {
 
   const createProjectMutation = useMutation({
     mutationFn: async (data: InsertProject) => {
-      // Generate unique BSV address for this project
-      const wallet = createWallet();
-      const projectData = {
-        ...data,
-        fundingAddress: wallet.address,
-      };
+      try {
+        // Generate unique BSV address for this project
+        const wallet = createWallet();
+        console.log('Generated wallet:', wallet); // Debug log
+        
+        const projectData = {
+          ...data,
+          fundingAddress: wallet.address,
+        };
 
-      const response = await apiRequest("POST", "/api/projects", projectData);
-      const project = await response.json();
+        const response = await apiRequest("POST", "/api/projects", projectData);
+        const project = await response.json();
 
-      // Auto-download wallet backup with project name
-      setTimeout(() => {
-        downloadBackup(data.title || `project-${Date.now()}`);
-      }, 500);
+        // Auto-download wallet backup with project name
+        setTimeout(() => {
+          downloadBackup(data.title || `project-${Date.now()}`);
+        }, 500);
 
-      return project;
+        return project;
+      } catch (error) {
+        console.error('Project creation error:', error);
+        throw error;
+      }
     },
     onSuccess: (project) => {
       toast({
