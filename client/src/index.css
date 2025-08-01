@@ -451,47 +451,91 @@
   }
 }
 
-/* Shooting star classes with different starting positions and linear animations */
-.shooting-star-1 {
-  top: 10%;
+/* Dynamic shooting star class for JavaScript-controlled appearance */
+.shooting-star-dynamic {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, #ffffff 0%, #e6f3ff 30%, rgba(255,255,255,0.8) 70%, transparent 100%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(135, 206, 250, 0.4);
   right: -10px;
-  animation: shoot-1 3s linear infinite;
-  animation-delay: 0s;
 }
 
-.shooting-star-2 {
-  top: 30%;
-  right: -10px;
-  animation: shoot-2 3.2s linear infinite;
-  animation-delay: 3s;
-}
-
-.shooting-star-3 {
-  top: 20%;
-  right: -10px;
-  animation: shoot-3 2.8s linear infinite;
-  animation-delay: 6s;
-}
-
-.shooting-star-4 {
+.shooting-star-dynamic::before {
+  content: '';
+  position: absolute;
   top: 50%;
-  right: -10px;
-  animation: shoot-4 3.1s linear infinite;
-  animation-delay: 9s;
+  right: 3px;
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.9) 0%, 
+    rgba(135,206,250,0.7) 20%, 
+    rgba(173,216,230,0.5) 40%, 
+    rgba(255,255,255,0.3) 60%, 
+    rgba(255,255,255,0.1) 80%, 
+    transparent 100%);
+  transform: translateY(-50%);
+  border-radius: 2px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
 }
 
-.shooting-star-5 {
-  top: 15%;
-  right: -10px;
-  animation: shoot-1 3s linear infinite;
-  animation-delay: 12s;
+.shooting-star-dynamic::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.6) 0%, 
+    rgba(135,206,250,0.4) 30%, 
+    rgba(255,255,255,0.2) 60%, 
+    transparent 100%);
+  transform: translateY(-50%);
+  border-radius: 1px;
+  filter: blur(1px);
 }
 
-.shooting-star-6 {
-  top: 40%;
-  right: -10px;
-  animation: shoot-2 3.2s linear infinite;
-  animation-delay: 15s;
+/* Shooting star animation for dynamic stars */
+@keyframes shootStar {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) scale(0.5);
+    filter: brightness(2);
+  }
+  2% {
+    opacity: 0.3;
+    transform: translateX(-30px) translateY(20px) scale(0.8);
+  }
+  8% {
+    opacity: 1;
+    transform: translateX(-80px) translateY(50px) scale(1);
+    filter: brightness(1.5);
+  }
+  20% {
+    filter: brightness(1.2);
+  }
+  80% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  95% {
+    opacity: 0.4;
+    filter: brightness(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-1000px) translateY(650px) scale(0.2);
+    filter: brightness(0.3);
+  }
+}
+
+.shooting-star-active {
+  animation: shootStar 4s linear forwards;
 }
 
 

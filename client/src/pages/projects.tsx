@@ -4,6 +4,7 @@ import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import ProjectCard from "@/components/projects/project-card";
 import EmptyState from "@/components/projects/empty-state";
+import ShootingStars from "@/components/effects/shooting-stars";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -38,13 +39,8 @@ export default function Projects() {
         <div className="stars-twinkle star-twinkle-6"></div>
         <div className="stars-twinkle star-twinkle-7"></div>
         <div className="stars-twinkle star-twinkle-8"></div>
-        <div className="shooting-star shooting-star-1"></div>
-        <div className="shooting-star shooting-star-2"></div>
-        <div className="shooting-star shooting-star-3"></div>
-        <div className="shooting-star shooting-star-4"></div>
-        <div className="shooting-star shooting-star-5"></div>
-        <div className="shooting-star shooting-star-6"></div>
       </div>
+      <ShootingStars />
       <div className="relative z-10">
         <Header />
         
