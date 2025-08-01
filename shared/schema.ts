@@ -53,10 +53,10 @@ export const insertProjectSchema = createInsertSchema(projects).omit({
   fundingRaised: true,
   createdAt: true,
   updatedAt: true,
+  fundingAddress: true, // This will be auto-generated during submission
 }).extend({
   fundingGoal: z.string().min(1, "Funding goal is required"),
   timeline: z.number().min(1, "Timeline must be at least 1 week"),
-  fundingAddress: z.string().min(26, "Valid BSV address required").max(64), // Required - auto-generated
   deployerInfo: z.string().optional(),
 });
 

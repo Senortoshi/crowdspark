@@ -111,6 +111,8 @@ export default function CreateProject() {
   });
 
   const onSubmit = (data: InsertProject) => {
+    console.log('Form submitted with data:', data);
+    console.log('Form errors:', form.formState.errors);
     createProjectMutation.mutate(data);
   };
 
@@ -291,6 +293,12 @@ export default function CreateProject() {
                   className="w-full" 
                   size="lg"
                   disabled={createProjectMutation.isPending}
+                  onClick={() => {
+                    console.log('Submit button clicked');
+                    console.log('Form valid:', form.formState.isValid);
+                    console.log('Form values:', form.getValues());
+                    console.log('Form errors:', form.formState.errors);
+                  }}
                 >
                   {createProjectMutation.isPending ? "Submitting..." : "Submit Project"}
                 </Button>
