@@ -70,19 +70,19 @@ export default function ShootingStars() {
         // Fade out near the end
         setTimeout(() => {
           shootingStar.style.opacity = '0';
-        }, 3200); // Start fading at 80% of animation
+        }, 2800); // Start fading at 70% of animation
       }, 50);
       
       // Remove after animation completes
       setTimeout(() => {
         shootingStar.remove();
-      }, 4500);
+      }, 3500);
     };
 
     const scheduleNextStar = () => {
-      // Random interval between 8-25 seconds (realistic meteor frequency)
-      const minDelay = 8000;  // 8 seconds
-      const maxDelay = 25000; // 25 seconds
+      // Random interval between 12-35 seconds (realistic meteor frequency)
+      const minDelay = 12000;  // 12 seconds
+      const maxDelay = 35000; // 35 seconds
       const randomDelay = Math.random() * (maxDelay - minDelay) + minDelay;
       
       setTimeout(() => {
